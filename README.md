@@ -4,11 +4,18 @@ A simple, single-page bilingual (English / Italian) companion to Homer's *Odysse
 
 - **24 collapsible chapters**, one per book of the poem
 - Each with a short, plain-language **summary plus the context** needed to follow it
-- A **classical painting or engraving** of the scene for every book
+- A **gallery of matching artworks** for every book — a large feature image plus a
+  thumbnail grid; click any image for a **lightbox** (arrow keys / swipe to browse)
+- Artworks span paintings, old-master engravings, and **ancient Greek vases, Roman
+  mosaics and frescoes**, so readers can picture unfamiliar scenes and settings
+- **Cinzel** display type (Roman inscriptional capitals) for headings
 - **Light / dark theme** (follows your system by default; toggle in the top bar)
 - **English / Italian** toggle
 
-Everything lives in a single self-contained `index.html` (content and translations are embedded as data); the paintings are in `images/`. No build step, no dependencies.
+Content and translations are embedded in a single `index.html`; the ~90 images live
+in `images/art/` (paintings and ancient works) and `images/vt/` (the van Thulden
+engraving cycle). Headings load the Cinzel and EB Garamond web fonts from Google
+Fonts; everything else is self-contained. No build step, no dependencies.
 
 ## View locally
 
@@ -39,17 +46,21 @@ then visit <http://localhost:8000>.
 ## Image credits
 
 All artworks are in the **public domain**, retrieved via Wikimedia Commons and the
-Rijksmuseum. Two visual sources are used:
+Rijksmuseum. Three kinds of source are mixed:
 
-- **Famous paintings** at the iconic moments — Arnold Böcklin, Frederic Leighton,
-  Francesco Hayez, J. M. W. Turner, John William Waterhouse, Henry Fuseli,
-  Pinturicchio, Lovis Corinth, and J. H. W. Tischbein.
-- The engraving cycle **_The Works of Odysseus_ (*Les Travaux d'Ulysse*)** after
-  **Theodoor van Thulden** (17th c.) for the connecting chapters, plus two
-  Rijksmuseum engravings for the Telemachus books.
+- **Paintings** — Böcklin, Brueghel, Leighton, Lastman, Hayez, Turner, Jordaens,
+  Waterhouse, Fuseli, Allori, Draper, Pinturicchio, Corinth, Degeorge, Primaticcio
+  and Tischbein.
+- The complete engraving cycle **_The Works of Odysseus_ (*Les Travaux d'Ulysse*)**
+  after **Theodoor van Thulden** (17th c.), plus two Rijksmuseum engravings for the
+  Telemachus books.
+- **Ancient art**, to show real Greek/Roman material culture — the Eleusis amphora,
+  the Siren Vase, the Chiusi "Penelope Painter" skyphoi, the Bardo mosaic, Nestor's
+  Cup, and frescoes from Pylos, Pompeii and Paestum.
 
-Each image's title and artist are shown in its caption on the page. Files are
-named `images/01.jpg` … `images/24.jpg`, matching the book numbers, so any image
-is easy to swap for a different one.
+Each image's title and source are shown in its caption. Files live in
+`images/art/<name>.jpg` and `images/vt/<plate-number>.jpg`; each book's image list
+(with English/Italian captions) is the `images` array in that book's entry in
+`index.html`, so images are easy to add, remove or reorder.
 
 The summaries were written for this companion.

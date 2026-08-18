@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Odyssey — A Companion</title>
-<meta name="description" content="A simple bilingual (English / Italian) companion to Homer's Odyssey: chapter-by-chapter summaries with context and classical paintings.">
+<meta name="description" content="A simple bilingual (English / Italian) companion to Homer's Odyssey: chapter-by-chapter summaries with context, illustrated with classical paintings, engravings and ancient art.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #faf6ec;
@@ -14,29 +17,30 @@
     --line: #e2d9c6;
     --accent: #9c4a2f;
     --accent-soft: #b56a4a;
-    --shadow: 0 1px 2px rgba(60,45,25,.06), 0 8px 24px rgba(60,45,25,.06);
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+    --shadow: 0 1px 2px rgba(60,45,25,.06), 0 8px 24px rgba(60,45,25,.08);
+    --display: "Cinzel", "Trajan Pro", Georgia, "Times New Roman", serif;
+    --serif: "EB Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   }
   :root[data-theme="dark"] {
-    --bg: #161310;
-    --bg-elev: #201b16;
+    --bg: #15120e;
+    --bg-elev: #201b15;
     --text: #ece4d6;
     --muted: #a99e8c;
     --line: #362e25;
-    --accent: #d79a5b;
-    --accent-soft: #e0ab72;
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
+    --accent: #dca35f;
+    --accent-soft: #e6b378;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.4);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #161310;
-      --bg-elev: #201b16;
+      --bg: #15120e;
+      --bg-elev: #201b15;
       --text: #ece4d6;
       --muted: #a99e8c;
       --line: #362e25;
-      --accent: #d79a5b;
-      --accent-soft: #e0ab72;
-      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
+      --accent: #dca35f;
+      --accent-soft: #e6b378;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.4);
     }
   }
 
@@ -47,29 +51,32 @@
     background: var(--bg);
     color: var(--text);
     font-family: var(--serif);
-    line-height: 1.68;
-    font-size: 18px;
+    line-height: 1.66;
+    font-size: 20px;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
   /* Top bar */
   header.bar {
-    position: sticky; top: 0; z-index: 20;
+    position: sticky; top: 0; z-index: 30;
     display: flex; align-items: center; justify-content: space-between;
     gap: 12px;
     padding: 12px clamp(16px, 5vw, 40px);
-    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
     backdrop-filter: saturate(1.2) blur(8px);
     border-bottom: 1px solid var(--line);
   }
-  .brand { font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .brand {
+    font-family: var(--display); font-size: 15px; font-weight: 600;
+    letter-spacing: .18em; text-transform: uppercase; color: var(--muted);
+  }
   .controls { display: flex; align-items: center; gap: 8px; }
   .btn {
-    font-family: inherit; font-size: 14px;
+    font-family: var(--serif); font-size: 15px;
     color: var(--text); background: var(--bg-elev);
     border: 1px solid var(--line); border-radius: 999px;
-    padding: 7px 12px; cursor: pointer; line-height: 1;
+    padding: 7px 13px; cursor: pointer; line-height: 1;
     display: inline-flex; align-items: center; gap: 6px;
     transition: border-color .15s, transform .05s;
   }
@@ -77,77 +84,101 @@
   .btn:active { transform: translateY(1px); }
   .lang { padding: 0; overflow: hidden; }
   .lang button {
-    font-family: inherit; font-size: 13px; letter-spacing: .04em;
+    font-family: var(--display); font-size: 12px; letter-spacing: .1em; font-weight: 600;
     border: none; background: transparent; color: var(--muted);
-    padding: 7px 11px; cursor: pointer;
+    padding: 8px 12px; cursor: pointer;
   }
   .lang button.active { background: var(--accent); color: #fff; }
-  :root[data-theme="dark"] .lang button.active { color: #161310; }
+  :root[data-theme="dark"] .lang button.active { color: #15120e; }
 
   /* Layout */
-  main { max-width: 760px; margin: 0 auto; padding: clamp(28px,6vw,64px) clamp(16px,5vw,40px) 96px; }
+  main { max-width: 780px; margin: 0 auto; padding: clamp(30px,6vw,68px) clamp(16px,5vw,40px) 96px; }
   .hero h1 {
-    font-size: clamp(38px, 8vw, 64px);
-    line-height: 1.02; margin: 0 0 .1em;
-    font-weight: 600; letter-spacing: -0.01em;
+    font-family: var(--display); font-weight: 600;
+    font-size: clamp(40px, 9vw, 76px);
+    line-height: 1.05; margin: 0 0 .18em;
+    letter-spacing: .02em; text-transform: uppercase;
   }
-  .hero .sub { color: var(--accent); font-style: italic; font-size: clamp(18px,3.5vw,22px); margin: 0 0 1.4em; }
-  .intro { color: var(--text); font-size: 19px; }
+  .hero .sub { color: var(--accent); font-style: italic; font-size: clamp(19px,3.5vw,23px); margin: 0 0 1.5em; }
+  .intro { font-size: 20px; }
   .intro p { margin: 0 0 1em; }
-  .rule { border: none; border-top: 1px solid var(--line); margin: 44px 0 8px; }
-  .toc-note { color: var(--muted); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 4px; }
+  .rule { border: none; border-top: 1px solid var(--line); margin: 46px 0 10px; }
+  .toc-note {
+    font-family: var(--display); color: var(--muted); font-size: 13px;
+    letter-spacing: .22em; text-transform: uppercase; margin: 0 0 4px; font-weight: 600;
+  }
 
   /* Chapters */
-  details.chapter {
-    border-bottom: 1px solid var(--line);
-  }
+  details.chapter { border-bottom: 1px solid var(--line); }
   details.chapter > summary {
     list-style: none; cursor: pointer;
-    display: flex; align-items: baseline; gap: 14px;
-    padding: 20px 4px; margin: 0;
+    display: flex; align-items: baseline; gap: 16px;
+    padding: 22px 4px; margin: 0;
   }
   details.chapter > summary::-webkit-details-marker { display: none; }
   .num {
-    flex: 0 0 auto; font-size: 14px; color: var(--accent);
-    font-variant-numeric: tabular-nums; letter-spacing: .08em;
-    min-width: 2.4em; padding-top: .15em;
+    font-family: var(--display); flex: 0 0 auto; font-size: 13px; color: var(--accent);
+    letter-spacing: .12em; min-width: 4.6em; padding-top: .35em; font-weight: 600;
   }
-  .ch-title { flex: 1 1 auto; font-size: clamp(20px,4vw,24px); font-weight: 600; }
-  .chev {
-    flex: 0 0 auto; color: var(--muted); transition: transform .2s ease;
-    font-size: 15px; padding-top: .2em;
+  .ch-title {
+    font-family: var(--display); flex: 1 1 auto;
+    font-size: clamp(17px,3.4vw,21px); font-weight: 500; letter-spacing: .03em; line-height: 1.25;
   }
+  .chev { flex: 0 0 auto; color: var(--muted); transition: transform .2s ease; font-size: 15px; padding-top: .3em; }
   details.chapter[open] > summary .chev { transform: rotate(180deg); }
-  details.chapter[open] > summary { color: var(--accent); }
+  details.chapter[open] > summary .num,
   details.chapter[open] > summary .ch-title { color: var(--accent); }
 
-  .ch-body { padding: 0 4px 30px; animation: fade .35s ease; }
+  .ch-body { padding: 0 4px 34px; animation: fade .35s ease; }
   @keyframes fade { from { opacity: 0; transform: translateY(4px);} to {opacity:1; transform:none;} }
-  figure.art { margin: 0 0 20px; }
-  figure.art img {
-    width: 100%; height: auto; display: block;
-    border-radius: 6px; background: var(--line); box-shadow: var(--shadow);
-  }
-  figure.art figcaption {
-    margin-top: 8px; font-size: 13.5px; font-style: italic; color: var(--muted);
-    line-height: 1.5;
-  }
-  .ch-body p { margin: 0 0 1em; }
-  .ch-body p:last-child { margin-bottom: 0; }
+  .ch-body p { margin: 0 0 1.1em; }
 
-  .expand-all { margin: 18px 0 6px; }
+  /* Feature image + gallery grid */
+  figure { margin: 0; }
+  .feature { margin: 0 0 10px; cursor: zoom-in; }
+  .feature img {
+    width: 100%; height: auto; display: block;
+    border-radius: 7px; background: var(--line); box-shadow: var(--shadow);
+  }
+  figcaption { margin-top: 8px; font-size: 15px; font-style: italic; color: var(--muted); line-height: 1.45; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin: 12px 0 22px; }
+  .grid figure { cursor: zoom-in; position: relative; }
+  .grid img {
+    width: 100%; height: 130px; object-fit: cover; display: block;
+    border-radius: 6px; background: var(--line); box-shadow: var(--shadow);
+    transition: transform .18s ease, filter .18s ease;
+  }
+  .grid figure:hover img { transform: scale(1.02); filter: brightness(1.05); }
+  .gallery-note { font-size: 14px; color: var(--muted); font-style: italic; margin: -6px 0 16px; }
+
+  .expand-all { margin: 20px 0 4px; }
 
   footer {
-    max-width: 760px; margin: 0 auto; padding: 28px clamp(16px,5vw,40px) 80px;
-    color: var(--muted); font-size: 14px; line-height: 1.6;
-    border-top: 1px solid var(--line);
+    max-width: 780px; margin: 0 auto; padding: 30px clamp(16px,5vw,40px) 80px;
+    color: var(--muted); font-size: 15px; line-height: 1.6; border-top: 1px solid var(--line);
   }
-  footer a { color: var(--accent); }
-  a { color: var(--accent); }
+  a, footer a { color: var(--accent); }
 
-  @media (max-width: 480px) {
-    body { font-size: 17px; }
+  /* Lightbox */
+  .lb { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center;
+        background: rgba(10,8,6,.92); padding: 24px; }
+  .lb.open { display: flex; }
+  .lb-fig { margin: 0; max-width: 1100px; max-height: 100%; display: flex; flex-direction: column; align-items: center; }
+  .lb-fig img { max-width: 100%; max-height: 82vh; object-fit: contain; border-radius: 4px; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+  .lb-cap { color: #e8e0d2; font-style: italic; font-size: 16px; margin-top: 14px; text-align: center; max-width: 760px; line-height: 1.5; }
+  .lb-count { color: #a99e8c; font-size: 13px; letter-spacing: .1em; margin-top: 6px; font-family: var(--display); }
+  .lb-btn { position: fixed; background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.18);
+            width: 46px; height: 46px; border-radius: 999px; cursor: pointer; font-size: 20px; line-height: 1;
+            display: flex; align-items: center; justify-content: center; transition: background .15s; }
+  .lb-btn:hover { background: rgba(255,255,255,.2); }
+  .lb-close { top: 20px; right: 22px; }
+  .lb-prev { left: 22px; top: 50%; transform: translateY(-50%); }
+  .lb-next { right: 22px; top: 50%; transform: translateY(-50%); }
+  @media (max-width: 560px) {
+    body { font-size: 18px; }
     .brand { display: none; }
+    .lb-prev { left: 10px; } .lb-next { right: 10px; }
+    .grid img { height: 110px; }
   }
 </style>
 </head>
@@ -172,227 +203,302 @@
 
   <hr class="rule">
   <p class="toc-note" data-i="chaptersLabel">The Books</p>
-  <div class="expand-all">
-    <button class="btn" id="expandBtn" data-i="expandAll">Expand all</button>
-  </div>
+  <div class="expand-all"><button class="btn" id="expandBtn" data-i="expandAll">Expand all</button></div>
   <div id="chapters"></div>
 </main>
 
-<footer>
-  <p id="creditsText"></p>
-</footer>
+<footer><p id="creditsText"></p></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Close">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Next">›</button>
+  <figure class="lb-fig">
+    <img id="lbImg" src="" alt="">
+    <figcaption class="lb-cap" id="lbCap"></figcaption>
+    <div class="lb-count" id="lbCount"></div>
+  </figure>
+</div>
 
 <script>
 /* ---------- Static UI strings ---------- */
 const STR = {
   en: {
-    brand: "The Odyssey",
-    title: "The Odyssey",
-    subtitle: "Homer · a companion in 24 books",
-    chaptersLabel: "The Books",
-    expandAll: "Expand all",
-    collapseAll: "Collapse all",
-    bookWord: "Book",
+    brand: "The Odyssey", title: "The Odyssey", subtitle: "Homer · a companion in 24 books",
+    chaptersLabel: "The Books", expandAll: "Expand all", collapseAll: "Collapse all", bookWord: "Book",
+    galleryNote: "Tap any image to view it larger.",
+    seriesSuffix: "engraving from <em>The Works of Odysseus</em> (after Theodoor van Thulden, 17th&nbsp;c.)",
     intro: [
       "The <em>Odyssey</em> is an ancient Greek epic poem attributed to Homer, composed around the 8th century BC. It follows Odysseus, king of the island of Ithaca, through the ten long years he struggles to reach home after the fall of Troy.",
       "Its twenty-four books weave together three stories: the coming-of-age of Odysseus's son, Telemachus; the hero's own fantastical wanderings among monsters, witches and gods; and his disguised, blood-soaked homecoming. Running through it all are the poem's great themes — hospitality, cunning, loyalty, and the deep longing for home the Greeks called <em>nostos</em>.",
-      "Each book below opens with a short, plain-language summary and the context you need to follow it, paired with a classical painting or engraving of the scene."
+      "Each book below opens with a short, plain-language summary and the context you need to follow it. Every chapter is illustrated with a range of artworks — Renaissance and Romantic paintings, old master engravings, and ancient Greek vases, Roman mosaics and frescoes — to help you picture scenes and settings that can feel unfamiliar to a modern reader."
     ],
-    credits: "Summaries written for this companion. Artworks are in the public domain, sourced via Wikimedia Commons and the Rijksmuseum (engravings from <em>The Works of Odysseus</em> after Theodoor van Thulden; paintings by Böcklin, Leighton, Hayez, Turner, Waterhouse, Fuseli, Pinturicchio, Corinth and Tischbein). Built as a companion to Homer's <em>Odyssey</em>."
+    credits: "Summaries written for this companion. All artworks are in the public domain, sourced via Wikimedia Commons and the Rijksmuseum: paintings by Böcklin, Brueghel, Leighton, Lastman, Hayez, Turner, Jordaens, Waterhouse, Fuseli, Allori, Draper, Pinturicchio, Corinth, Degeorge, Primaticcio and Tischbein; the engraving cycle <em>The Works of Odysseus</em> after Theodoor van Thulden; and ancient works including the Eleusis amphora, the Siren Vase, the Bardo mosaic, and frescoes from Pylos, Pompeii and Paestum. Each image's title and source appear in its caption."
   },
   it: {
-    brand: "L'Odissea",
-    title: "L'Odissea",
-    subtitle: "Omero · una guida in 24 libri",
-    chaptersLabel: "I Libri",
-    expandAll: "Espandi tutto",
-    collapseAll: "Comprimi tutto",
-    bookWord: "Libro",
+    brand: "L'Odissea", title: "L'Odissea", subtitle: "Omero · una guida in 24 libri",
+    chaptersLabel: "I Libri", expandAll: "Espandi tutto", collapseAll: "Comprimi tutto", bookWord: "Libro",
+    galleryNote: "Tocca un'immagine per ingrandirla.",
+    seriesSuffix: "incisione da <em>Le opere di Odisseo</em> (da Theodoor van Thulden, XVII&nbsp;sec.)",
     intro: [
       "L'<em>Odissea</em> è un poema epico dell'antica Grecia attribuito a Omero, composto intorno all'VIII secolo a.C. Racconta di Odisseo (Ulisse), re dell'isola di Itaca, e dei dieci lunghi anni in cui lotta per tornare a casa dopo la caduta di Troia.",
       "I suoi ventiquattro libri intrecciano tre storie: la crescita di Telemaco, figlio di Odisseo; le peripezie fantastiche dell'eroe tra mostri, maghe e dèi; e il suo ritorno in incognito, che si conclude nel sangue. A percorrere tutto il poema sono i suoi grandi temi: l'ospitalità, l'astuzia, la fedeltà e il profondo desiderio di casa che i Greci chiamavano <em>nostos</em>.",
-      "Ogni libro qui sotto si apre con un riassunto breve e semplice, con il contesto necessario per seguirlo, accompagnato da un dipinto o un'incisione classica della scena."
+      "Ogni libro qui sotto si apre con un riassunto breve e semplice, con il contesto necessario per seguirlo. Ogni capitolo è illustrato con opere di epoche diverse — dipinti rinascimentali e romantici, incisioni di antichi maestri, e vasi greci, mosaici e affreschi romani — per aiutarti a immaginare scene e ambientazioni che a un lettore moderno possono risultare poco familiari."
     ],
-    credits: "Riassunti scritti per questa guida. Le opere d'arte sono di pubblico dominio, reperite tramite Wikimedia Commons e il Rijksmuseum (incisioni da <em>Le opere di Odisseo</em> da Theodoor van Thulden; dipinti di Böcklin, Leighton, Hayez, Turner, Waterhouse, Füssli, Pinturicchio, Corinth e Tischbein). Realizzata come guida all'<em>Odissea</em> di Omero."
+    credits: "Riassunti scritti per questa guida. Tutte le opere sono di pubblico dominio, reperite tramite Wikimedia Commons e il Rijksmuseum: dipinti di Böcklin, Brueghel, Leighton, Lastman, Hayez, Turner, Jordaens, Waterhouse, Füssli, Allori, Draper, Pinturicchio, Corinth, Degeorge, Primaticcio e Tischbein; il ciclo di incisioni <em>Le opere di Odisseo</em> da Theodoor van Thulden; e opere antiche tra cui l'anfora di Eleusi, il Vaso delle Sirene, il mosaico del Bardo, e affreschi da Pilo, Pompei e Paestum. Il titolo e la fonte di ogni immagine sono indicati nella didascalia."
   }
 };
 
-/* ---------- Book data ---------- */
+/* ---------- Book data ----------
+   images: { v:<vtPlateNumber>, en, it }  = van Thulden engraving (short scene caption; series attribution appended)
+           { a:"<art-slug>", en, it }      = painting / ancient work (full caption)
+   The first image is shown large as the chapter's feature. */
 const BOOKS = [
-{ img:"01",
-  t_en:"The Gods and Telemachus", t_it:"Gli dèi e Telemaco",
-  cap_en:"The Greeks embark after the fall of Troy — from <em>The Works of Odysseus</em>, engraving after Theodoor van Thulden (17th c.)",
-  cap_it:"I Greci si imbarcano dopo la caduta di Troia — da <em>Le opere di Odisseo</em>, incisione da Theodoor van Thulden (XVII sec.)",
+{ t_en:"The Gods and Telemachus", t_it:"Gli dèi e Telemaco",
   s_en:"The gods, meeting on Mount Olympus, decide the time has come for Odysseus to return home. For seven years he has been held on a distant island by the nymph Calypso. The goddess Athena, his protector, travels to Ithaca disguised as a family friend and finds Odysseus's palace overrun by arrogant suitors: believing the king dead, they are courting his faithful wife, Penelope, and devouring the household's wealth. Athena urges his young son, Telemachus, to stand up to them and to go in search of news of his father. These first four books, the 'Telemachy', follow the son before the poem turns to Odysseus himself.",
-  s_it:"Gli dèi, riuniti sull'Olimpo, decidono che è giunto il momento per Odisseo di tornare a casa. Da sette anni è trattenuto su un'isola lontana dalla ninfa Calipso. La dea Atena, sua protettrice, giunge a Itaca travestita da amico di famiglia e trova la reggia invasa da proci arroganti: credendo morto il re, corteggiano la fedele moglie Penelope e divorano le ricchezze della casa. Atena esorta il giovane figlio, Telemaco, a tener loro testa e a mettersi in cerca di notizie del padre. Questi primi quattro libri, la 'Telemachia', seguono il figlio prima che il poema si rivolga a Odisseo stesso." },
+  s_it:"Gli dèi, riuniti sull'Olimpo, decidono che è giunto il momento per Odisseo di tornare a casa. Da sette anni è trattenuto su un'isola lontana dalla ninfa Calipso. La dea Atena, sua protettrice, giunge a Itaca travestita da amico di famiglia e trova la reggia invasa da proci arroganti: credendo morto il re, corteggiano la fedele moglie Penelope e divorano le ricchezze della casa. Atena esorta il giovane figlio, Telemaco, a tener loro testa e a mettersi in cerca di notizie del padre. Questi primi quattro libri, la 'Telemachia', seguono il figlio prima che il poema si rivolga a Odisseo stesso.",
+  images:[
+    { v:732, en:"The Greeks embark after the fall of Troy", it:"I Greci si imbarcano dopo la caduta di Troia" },
+    { a:"diver-symposium", en:"Banqueters at a symposium — fresco from the Tomb of the Diver, Paestum, c. 470 BC", it:"Convitati a un simposio — affresco dalla Tomba del Tuffatore, Paestum, 470 a.C. ca." }
+  ] },
 
-{ img:"02",
-  t_en:"The Assembly at Ithaca", t_it:"L'assemblea a Itaca",
-  cap_en:"Zephyrus, the west wind, speeds a ship on its way — from <em>The Works of Odysseus</em>, engraving after Theodoor van Thulden",
-  cap_it:"Zefiro, il vento di ponente, spinge una nave — da <em>Le opere di Odisseo</em>, incisione da Theodoor van Thulden",
+{ t_en:"The Assembly at Ithaca", t_it:"L'assemblea a Itaca",
   s_en:"Telemachus calls the men of Ithaca to a public assembly and openly denounces the suitors, but they refuse to leave. We learn how Penelope has held them off for years by a trick: she promised to choose a new husband once she had finished weaving a burial shroud for Odysseus's father — then secretly unravelled her work each night. Now the ruse has been exposed. With Athena's help, disguised this time as the wise Mentor, Telemachus quietly borrows a ship and crew and sets sail by night to seek word of his father.",
-  s_it:"Telemaco convoca in pubblica assemblea gli uomini di Itaca e denuncia apertamente i proci, che però rifiutano di andarsene. Scopriamo come Penelope li abbia tenuti a bada per anni con un inganno: aveva promesso di scegliere un nuovo sposo una volta terminata la tela funebre per il padre di Odisseo, disfacendo però di nascosto ogni notte il lavoro del giorno. Ora lo stratagemma è stato smascherato. Con l'aiuto di Atena, stavolta travestita dal saggio Mentore, Telemaco prende in prestito senza clamore una nave con l'equipaggio e salpa di notte in cerca di notizie del padre." },
+  s_it:"Telemaco convoca in pubblica assemblea gli uomini di Itaca e denuncia apertamente i proci, che però rifiutano di andarsene. Scopriamo come Penelope li abbia tenuti a bada per anni con un inganno: aveva promesso di scegliere un nuovo sposo una volta terminata la tela funebre per il padre di Odisseo, disfacendo però di nascosto ogni notte il lavoro del giorno. Ora lo stratagemma è stato smascherato. Con l'aiuto di Atena, stavolta travestita dal saggio Mentore, Telemaco prende in prestito senza clamore una nave con l'equipaggio e salpa di notte in cerca di notizie del padre.",
+  images:[
+    { v:745, en:"A ship sets out under a fair wind", it:"Una nave salpa con vento propizio" }
+  ] },
 
-{ img:"03",
-  t_en:"Telemachus at Pylos", t_it:"Telemaco a Pilo",
-  cap_en:"Telemachus visits King Nestor at Pylos — engraving (Rijksmuseum)",
-  cap_it:"Telemaco fa visita al re Nestore a Pilo — incisione (Rijksmuseum)",
+{ t_en:"Telemachus at Pylos", t_it:"Telemaco a Pilo",
   s_en:"At sandy Pylos, Telemachus visits the aged King Nestor, a respected veteran of the Trojan War. Nestor recounts the scattered and troubled homecomings of the Greek heroes but has no firm news of Odysseus. He also tells how Agamemnon, leader of the Greeks at Troy, was murdered on his return by his wife's lover — a dark warning of what could happen in Ithaca if the suitors are left unchecked. Nestor sends Telemachus on by land to Sparta, to question another returning king.",
-  s_it:"Nella sabbiosa Pilo, Telemaco fa visita all'anziano re Nestore, stimato reduce della guerra di Troia. Nestore racconta i ritorni difficili e dispersi degli eroi greci, ma non ha notizie certe di Odisseo. Narra anche come Agamennone, capo dei Greci a Troia, fu ucciso al ritorno dall'amante della moglie: un cupo avvertimento di ciò che potrebbe accadere a Itaca se i proci restano impuniti. Nestore invia Telemaco via terra a Sparta, per interrogare un altro re tornato dalla guerra." },
+  s_it:"Nella sabbiosa Pilo, Telemaco fa visita all'anziano re Nestore, stimato reduce della guerra di Troia. Nestore racconta i ritorni difficili e dispersi degli eroi greci, ma non ha notizie certe di Odisseo. Narra anche come Agamennone, capo dei Greci a Troia, fu ucciso al ritorno dall'amante della moglie: un cupo avvertimento di ciò che potrebbe accadere a Itaca se i proci restano impuniti. Nestore invia Telemaco via terra a Sparta, per interrogare un altro re tornato dalla guerra.",
+  images:[
+    { a:"rijks-nestor", en:"Telemachus visits King Nestor at Pylos — engraving (Rijksmuseum)", it:"Telemaco fa visita al re Nestore a Pilo — incisione (Rijksmuseum)" },
+    { a:"nestor-cup", en:"'Nestor's Cup' — an inscribed Greek drinking cup naming Nestor, c. 730 BC, from Pithekoussai", it:"La 'Coppa di Nestore' — coppa greca iscritta che nomina Nestore, 730 a.C. ca., da Pithecusa" },
+    { v:738, en:"The return of Agamemnon to Mycenae", it:"Il ritorno di Agamennone a Micene" }
+  ] },
 
-{ img:"04",
-  t_en:"In the Halls of Menelaus", t_it:"Nella reggia di Menelao",
-  cap_en:"Telemachus in the palace of Menelaus — engraving (Rijksmuseum)",
-  cap_it:"Telemaco nel palazzo di Menelao — incisione (Rijksmuseum)",
+{ t_en:"In the Halls of Menelaus", t_it:"Nella reggia di Menelao",
   s_en:"In Sparta, Telemachus is warmly received by King Menelaus and by Helen, whose flight to Troy had sparked the whole war. Menelaus tells how, on his own long journey home, he wrestled the shape-shifting sea-god Proteus for news — and learned that Odysseus is still alive, held captive by the nymph Calypso. Meanwhile, back in Ithaca, the suitors discover that Telemachus has slipped away and lay a plan to ambush and kill him at sea on his return.",
-  s_it:"A Sparta, Telemaco è accolto con calore dal re Menelao e da Elena, la cui fuga a Troia aveva acceso l'intera guerra. Menelao racconta come, durante il proprio lungo ritorno, abbia lottato con Proteo, il mutevole dio del mare, per averne notizie — e abbia appreso che Odisseo è ancora vivo, prigioniero della ninfa Calipso. Nel frattempo, a Itaca, i proci scoprono che Telemaco è partito di nascosto e ordiscono di tendergli un agguato in mare per ucciderlo al ritorno." },
+  s_it:"A Sparta, Telemaco è accolto con calore dal re Menelao e da Elena, la cui fuga a Troia aveva acceso l'intera guerra. Menelao racconta come, durante il proprio lungo ritorno, abbia lottato con Proteo, il mutevole dio del mare, per averne notizie — e abbia appreso che Odisseo è ancora vivo, prigioniero della ninfa Calipso. Nel frattempo, a Itaca, i proci scoprono che Telemaco è partito di nascosto e ordiscono di tendergli un agguato in mare per ucciderlo al ritorno.",
+  images:[
+    { a:"rijks-menelaus", en:"Telemachus in the palace of Menelaus — engraving (Rijksmuseum)", it:"Telemaco nel palazzo di Menelao — incisione (Rijksmuseum)" },
+    { v:739, en:"The murder of Agamemnon on his homecoming", it:"L'assassinio di Agamennone al ritorno" }
+  ] },
 
-{ img:"05",
-  t_en:"Calypso and the Raft", t_it:"Calipso e la zattera",
-  cap_en:"Odysseus and Calypso — Arnold Böcklin, 1883",
-  cap_it:"Odisseo e Calipso — Arnold Böcklin, 1883",
+{ t_en:"Calypso and the Raft", t_it:"Calipso e la zattera",
   s_en:"Now the poem turns at last to Odysseus. The gods send their messenger, Hermes, to order Calypso to release him. Heartbroken — she had offered him immortality — the nymph helps Odysseus build a raft, and he sets out alone across the sea. But Poseidon, god of the sea, hates Odysseus and shatters the raft with a storm. With help from a kindly sea-goddess he barely survives, and washes ashore, naked and exhausted, on the land of the Phaeacians. (Poseidon's grudge, whose cause we learn later, is the engine of much of Odysseus's suffering.)",
-  s_it:"Ora il poema si volge finalmente a Odisseo. Gli dèi mandano il messaggero Ermes a ordinare a Calipso di lasciarlo partire. Con il cuore spezzato — gli aveva offerto l'immortalità — la ninfa lo aiuta a costruire una zattera, ed egli si mette in mare da solo. Ma Poseidone, dio del mare, odia Odisseo e distrugge la zattera con una tempesta. Con l'aiuto di una benevola dea marina si salva a stento e approda, nudo e sfinito, sulla terra dei Feaci. (Il rancore di Poseidone, di cui apprenderemo più avanti la causa, è il motore di gran parte delle sofferenze di Odisseo.)" },
+  s_it:"Ora il poema si volge finalmente a Odisseo. Gli dèi mandano il messaggero Ermes a ordinare a Calipso di lasciarlo partire. Con il cuore spezzato — gli aveva offerto l'immortalità — la ninfa lo aiuta a costruire una zattera, ed egli si mette in mare da solo. Ma Poseidone, dio del mare, odia Odisseo e distrugge la zattera con una tempesta. Con l'aiuto di una benevola dea marina si salva a stento e approda, nudo e sfinito, sulla terra dei Feaci. (Il rancore di Poseidone, di cui apprenderemo più avanti la causa, è il motore di gran parte delle sofferenze di Odisseo.)",
+  images:[
+    { a:"bocklin-calypso", en:"Odysseus and Calypso — Arnold Böcklin, 1883", it:"Odisseo e Calipso — Arnold Böcklin, 1883" },
+    { a:"brueghel-calypso", en:"Odysseus and Calypso — Jan Brueghel the Elder, 1616", it:"Odisseo e Calipso — Jan Brueghel il Vecchio, 1616" },
+    { v:759, en:"Odysseus and Calypso on her island", it:"Odisseo e Calipso sull'isola della ninfa" },
+    { v:734, en:"Poseidon raises a storm against Odysseus", it:"Poseidone scatena una tempesta contro Odisseo" }
+  ] },
 
-{ img:"06",
-  t_en:"Nausicaa", t_it:"Nausicaa",
-  cap_en:"Nausicaa — Frederic Leighton, 1878",
-  cap_it:"Nausicaa — Frederic Leighton, 1878",
+{ t_en:"Nausicaa", t_it:"Nausicaa",
   s_en:"Guided by Athena in a dream, the young Phaeacian princess Nausicaa goes with her maids to wash clothes at the river mouth. Their laughter wakes the shipwrecked Odysseus, who emerges from the bushes — filthy and naked but careful and courteous — and begs the princess for help. Impressed by his dignity, Nausicaa gives him clothing and food and tells him how to reach her parents' palace and win the favour of her mother, Queen Arete. To avoid gossip, she sends him to follow behind at a distance.",
-  s_it:"Guidata da Atena in sogno, la giovane principessa feacia Nausicaa va con le ancelle a lavare le vesti alla foce del fiume. Le loro risa svegliano il naufrago Odisseo, che sbuca dai cespugli — sporco e nudo, ma prudente e cortese — e supplica la principessa di aiutarlo. Colpita dalla sua dignità, Nausicaa gli dona vesti e cibo e gli spiega come raggiungere il palazzo dei genitori e conquistare il favore della madre, la regina Arete. Per evitare le chiacchiere, gli chiede di seguirla a distanza." },
+  s_it:"Guidata da Atena in sogno, la giovane principessa feacia Nausicaa va con le ancelle a lavare le vesti alla foce del fiume. Le loro risa svegliano il naufrago Odisseo, che sbuca dai cespugli — sporco e nudo, ma prudente e cortese — e supplica la principessa di aiutarlo. Colpita dalla sua dignità, Nausicaa gli dona vesti e cibo e gli spiega come raggiungere il palazzo dei genitori e conquistare il favore della madre, la regina Arete. Per evitare le chiacchiere, gli chiede di seguirla a distanza.",
+  images:[
+    { a:"leighton-nausicaa", en:"Nausicaa — Frederic Leighton, 1878", it:"Nausicaa — Frederic Leighton, 1878" },
+    { a:"lastman-nausicaa", en:"Odysseus and Nausicaa — Pieter Lastman, 1619", it:"Odisseo e Nausicaa — Pieter Lastman, 1619" }
+  ] },
 
-{ img:"07",
-  t_en:"The Court of Alcinous", t_it:"La corte di Alcinoo",
-  cap_en:"A feast and sacrifice to the gods — from <em>The Works of Odysseus</em>, engraving after Theodoor van Thulden",
-  cap_it:"Un banchetto e un sacrificio agli dèi — da <em>Le opere di Odisseo</em>, incisione da Theodoor van Thulden",
+{ t_en:"The Court of Alcinous", t_it:"La corte di Alcinoo",
   s_en:"Odysseus makes his way to the splendid palace of King Alcinous and Queen Arete. Wrapped in a protective mist by Athena, he enters and clasps the queen's knees in supplication. The Phaeacians — a peaceful, seafaring people famous for their ships — receive the stranger with generous hospitality, though he does not yet reveal his name. They give him a place of honour at the feast and promise to carry him safely home, wherever that may be.",
-  s_it:"Odisseo raggiunge lo splendido palazzo del re Alcinoo e della regina Arete. Avvolto da Atena in una nebbia protettrice, entra e abbraccia in supplica le ginocchia della regina. I Feaci — popolo pacifico di navigatori, celebri per le loro navi — accolgono lo straniero con generosa ospitalità, benché egli non riveli ancora il proprio nome. Gli offrono un posto d'onore al banchetto e promettono di riportarlo sano e salvo a casa, ovunque essa sia." },
+  s_it:"Odisseo raggiunge lo splendido palazzo del re Alcinoo e della regina Arete. Avvolto da Atena in una nebbia protettrice, entra e abbraccia in supplica le ginocchia della regina. I Feaci — popolo pacifico di navigatori, celebri per le loro navi — accolgono lo straniero con generosa ospitalità, benché egli non riveli ancora il proprio nome. Gli offrono un posto d'onore al banchetto e promettono di riportarlo sano e salvo a casa, ovunque essa sia.",
+  images:[
+    { v:733, en:"A feast and offering to the gods in the hall", it:"Un banchetto e un'offerta agli dèi nella sala" }
+  ] },
 
-{ img:"08",
-  t_en:"The Song of Demodocus", t_it:"Il canto di Demodoco",
-  cap_en:"Ulysses at the Court of Alcinous — Francesco Hayez, 1814–15",
-  cap_it:"Ulisse alla corte di Alcinoo — Francesco Hayez, 1814–15",
+{ t_en:"The Song of Demodocus", t_it:"Il canto di Demodoco",
   s_en:"King Alcinous holds athletic games and a feast in the stranger's honour. The blind court singer Demodocus performs tales of the Trojan War — including the trick of the wooden horse, which was Odysseus's own idea. Overcome, Odysseus hides his face and weeps. The king notices his guest's tears and gently asks him at last to say who he is and what has happened to him. This sets up the long, famous story Odysseus now tells in the next four books.",
-  s_it:"Il re Alcinoo indice giochi atletici e un banchetto in onore dello straniero. Il cieco cantore di corte Demodoco intona episodi della guerra di Troia — compreso lo stratagemma del cavallo di legno, ideato proprio da Odisseo. Sopraffatto, Odisseo si copre il volto e piange. Il re nota le lacrime dell'ospite e con delicatezza gli chiede finalmente di dire chi è e che cosa gli è accaduto. Così ha inizio il lungo e celebre racconto che Odisseo fa nei quattro libri seguenti." },
+  s_it:"Il re Alcinoo indice giochi atletici e un banchetto in onore dello straniero. Il cieco cantore di corte Demodoco intona episodi della guerra di Troia — compreso lo stratagemma del cavallo di legno, ideato proprio da Odisseo. Sopraffatto, Odisseo si copre il volto e piange. Il re nota le lacrime dell'ospite e con delicatezza gli chiede finalmente di dire chi è e che cosa gli è accaduto. Così ha inizio il lungo e celebre racconto che Odisseo fa nei quattro libri seguenti.",
+  images:[
+    { a:"hayez-alcinous", en:"Ulysses at the Court of Alcinous — Francesco Hayez, 1814–15", it:"Ulisse alla corte di Alcinoo — Francesco Hayez, 1814–15" },
+    { a:"pylos-lyre", en:"A lyre-player — fresco from the throne room of the Mycenaean palace at Pylos, c. 1300 BC", it:"Suonatore di lira — affresco dalla sala del trono del palazzo miceneo di Pilo, 1300 a.C. ca." }
+  ] },
 
-{ img:"09",
-  t_en:"The Cyclops", t_it:"Il Ciclope",
-  cap_en:"Ulysses deriding Polyphemus — J. M. W. Turner, 1829",
-  cap_it:"Ulisse deride Polifemo — J. M. W. Turner, 1829",
+{ t_en:"The Cyclops", t_it:"Il Ciclope",
   s_en:"Odysseus reveals his name and begins the tale of his wanderings. After a raid on the Cicones and a narrow escape from the Lotus-Eaters, whose fruit makes his men forget home, he and a scouting party are trapped in the cave of Polyphemus, a one-eyed, man-eating giant and a son of Poseidon. The giant devours several of the crew. Odysseus makes him drunk, blinds his single eye with a sharpened stake, and escapes with his men clinging beneath the giant's sheep. But as he sails off he cannot resist boasting his true name — so Polyphemus calls on his father Poseidon to curse Odysseus's journey home.",
-  s_it:"Odisseo rivela il proprio nome e comincia il racconto delle sue peregrinazioni. Dopo un'incursione fra i Ciconi e una fuga per un soffio dai Lotofagi, il cui frutto fa dimenticare la patria, egli e una squadra di esploratori restano intrappolati nella caverna di Polifemo, gigante con un occhio solo, mangiatore di uomini e figlio di Poseidone. Il gigante divora parte dell'equipaggio. Odisseo lo ubriaca, gli acceca l'unico occhio con un palo appuntito e fugge coi compagni aggrappati sotto le pecore. Ma mentre salpa non resiste a vantare il proprio vero nome — e Polifemo invoca il padre Poseidone perché maledica il viaggio di ritorno di Odisseo." },
+  s_it:"Odisseo rivela il proprio nome e comincia il racconto delle sue peregrinazioni. Dopo un'incursione fra i Ciconi e una fuga per un soffio dai Lotofagi, il cui frutto fa dimenticare la patria, egli e una squadra di esploratori restano intrappolati nella caverna di Polifemo, gigante con un occhio solo, mangiatore di uomini e figlio di Poseidone. Il gigante divora parte dell'equipaggio. Odisseo lo ubriaca, gli acceca l'unico occhio con un palo appuntito e fugge coi compagni aggrappati sotto le pecore. Ma mentre salpa non resiste a vantare il proprio vero nome — e Polifemo invoca il padre Poseidone perché maledica il viaggio di ritorno di Odisseo.",
+  images:[
+    { a:"turner-polyphemus", en:"Ulysses deriding Polyphemus — J. M. W. Turner, 1829", it:"Ulisse deride Polifemo — J. M. W. Turner, 1829" },
+    { a:"jordaens-polyphemus", en:"Odysseus in the cave of Polyphemus — Jacob Jordaens, c. 1635", it:"Odisseo nella grotta di Polifemo — Jacob Jordaens, 1635 ca." },
+    { a:"bocklin-polyphemus", en:"Odysseus and Polyphemus — Arnold Böcklin, 1896", it:"Odisseo e Polifemo — Arnold Böcklin, 1896" },
+    { a:"eleusis-polyphemus", en:"Odysseus blinds Polyphemus — detail of the Eleusis amphora, proto-Attic, c. 660 BC", it:"Odisseo acceca Polifemo — dettaglio dell'anfora di Eleusi, protoattica, 660 a.C. ca." },
+    { v:736, en:"In the land of the Lotus-Eaters", it:"Nel paese dei Lotofagi" },
+    { v:741, en:"The blinding of Polyphemus", it:"L'accecamento di Polifemo" },
+    { v:742, en:"Odysseus escapes the cave beneath the sheep", it:"Odisseo fugge dalla grotta sotto le pecore" }
+  ] },
 
-{ img:"10",
-  t_en:"Circe", t_it:"Circe",
-  cap_en:"Circe Offering the Cup to Ulysses — John William Waterhouse, 1891",
-  cap_it:"Circe offre la coppa a Ulisse — John William Waterhouse, 1891",
+{ t_en:"Circe", t_it:"Circe",
   s_en:"Aeolus, keeper of the winds, gives Odysseus a bag holding all the storm-winds so he can sail home on a gentle breeze — but within sight of Ithaca his crew, suspecting hidden treasure, open the bag and the winds blow them all the way back. Next the giant, cannibal Laestrygonians destroy every ship but one. The survivors reach the island of the goddess-witch Circe, who turns half the crew into pigs. Guarded by a magic herb from Hermes, Odysseus resists her spells, forces her to change his men back, and the crew lingers with her for a full year.",
-  s_it:"Eolo, custode dei venti, dona a Odisseo un otre che racchiude tutti i venti di tempesta, perché possa navigare verso casa con una brezza leggera — ma in vista di Itaca l'equipaggio, sospettando un tesoro nascosto, apre l'otre e i venti li ricacciano indietro. Poi i giganteschi Lestrigoni, cannibali, distruggono tutte le navi tranne una. I superstiti approdano all'isola della maga-dea Circe, che trasforma in porci metà dell'equipaggio. Protetto da un'erba magica donatagli da Ermes, Odisseo resiste agli incantesimi, la costringe a ridare forma umana ai compagni, e la ciurma si trattiene da lei per un anno intero." },
+  s_it:"Eolo, custode dei venti, dona a Odisseo un otre che racchiude tutti i venti di tempesta, perché possa navigare verso casa con una brezza leggera — ma in vista di Itaca l'equipaggio, sospettando un tesoro nascosto, apre l'otre e i venti li ricacciano indietro. Poi i giganteschi Lestrigoni, cannibali, distruggono tutte le navi tranne una. I superstiti approdano all'isola della maga-dea Circe, che trasforma in porci metà dell'equipaggio. Protetto da un'erba magica donatagli da Ermes, Odisseo resiste agli incantesimi, la costringe a ridare forma umana ai compagni, e la ciurma si trattiene da lei per un anno intero.",
+  images:[
+    { a:"waterhouse-circe", en:"Circe Offering the Cup to Ulysses — John William Waterhouse, 1891", it:"Circe offre la coppa a Ulisse — John William Waterhouse, 1891" },
+    { a:"wrightbarker-circe", en:"Circe — Wright Barker, 1889", it:"Circe — Wright Barker, 1889" },
+    { v:744, en:"Aeolus gives Odysseus the bag of winds", it:"Eolo dona a Odisseo l'otre dei venti" },
+    { v:747, en:"The companions open the bag of winds", it:"I compagni aprono l'otre dei venti" },
+    { v:748, en:"Odysseus among the cannibal Laestrygonians", it:"Odisseo tra i Lestrigoni cannibali" },
+    { v:750, en:"Odysseus in the palace of Circe", it:"Odisseo nel palazzo di Circe" }
+  ] },
 
-{ img:"11",
-  t_en:"The Underworld", t_it:"Nel regno dei morti",
-  cap_en:"Tiresias Appears to Ulysses — Henry Fuseli (Johann Heinrich Füssli), c. 1780–85",
-  cap_it:"Tiresia appare a Ulisse — Henry Fuseli (Johann Heinrich Füssli), 1780–85 ca.",
+{ t_en:"The Underworld", t_it:"Nel regno dei morti",
   s_en:"On Circe's instructions, Odysseus sails to the edge of the world and summons the dead to learn his fate. The ghost of the blind prophet Tiresias foretells a hard homecoming and warns him, above all, not to harm the cattle of the Sun god. Odysseus also speaks with the shade of his own mother, who had died of grief; with fallen comrades from Troy, including Agamemnon and a bitter Achilles; and he glimpses the famous heroes and sinners of legend. It is one of the most influential 'journeys to the underworld' in all of literature.",
-  s_it:"Seguendo le istruzioni di Circe, Odisseo naviga fino ai confini del mondo ed evoca i morti per conoscere il proprio destino. L'ombra del cieco profeta Tiresia gli predice un ritorno difficile e lo mette in guardia, soprattutto, dal fare del male alle mandrie del dio Sole. Odisseo parla anche con l'ombra della propria madre, morta di dolore; con i compagni caduti a Troia, tra cui Agamennone e un amareggiato Achille; e intravede i celebri eroi e i dannati della leggenda. È uno dei più influenti 'viaggi nell'oltretomba' di tutta la letteratura." },
+  s_it:"Seguendo le istruzioni di Circe, Odisseo naviga fino ai confini del mondo ed evoca i morti per conoscere il proprio destino. L'ombra del cieco profeta Tiresia gli predice un ritorno difficile e lo mette in guardia, soprattutto, dal fare del male alle mandrie del dio Sole. Odisseo parla anche con l'ombra della propria madre, morta di dolore; con i compagni caduti a Troia, tra cui Agamennone e un amareggiato Achille; e intravede i celebri eroi e i dannati della leggenda. È uno dei più influenti 'viaggi nell'oltretomba' di tutta la letteratura.",
+  images:[
+    { a:"fuseli-tiresias", en:"Tiresias Appears to Ulysses — Henry Fuseli, c. 1780–85", it:"Tiresia appare a Ulisse — Henry Fuseli, 1780–85 ca." },
+    { a:"allori-tiresias", en:"Odysseus questions the shade of Tiresias — Alessandro Allori, c. 1580", it:"Odisseo interroga l'ombra di Tiresia — Alessandro Allori, 1580 ca." },
+    { v:752, en:"Odysseus reaches the land of the dead", it:"Odisseo giunge nella terra dei morti" },
+    { v:754, en:"Tiresias drinks the blood of the offering", it:"Tiresia beve il sangue del sacrificio" },
+    { v:755, en:"Odysseus among the shades of the dead", it:"Odisseo tra le ombre dei morti" }
+  ] },
 
-{ img:"12",
-  t_en:"Sirens, Scylla and Charybdis", t_it:"Sirene, Scilla e Cariddi",
-  cap_en:"Ulysses and the Sirens — John William Waterhouse, 1891",
-  cap_it:"Ulisse e le Sirene — John William Waterhouse, 1891",
+{ t_en:"Sirens, Scylla and Charybdis", t_it:"Sirene, Scilla e Cariddi",
   s_en:"Warned by Circe of the dangers ahead, Odysseus survives the Sirens, whose song lures sailors to their death, by plugging his men's ears with wax and having himself tied to the mast so he alone may hear it. He then steers between two monsters — six-headed Scylla, who snatches and eats six of his men, and the whirlpool Charybdis. On the island of the Sun, his starving crew ignore his warning and slaughter the sacred cattle; in punishment Zeus wrecks the ship with a thunderbolt. Odysseus alone survives, and drifts to Calypso's island — where his story first began.",
-  s_it:"Avvertito da Circe dei pericoli, Odisseo sopravvive alle Sirene, il cui canto attira i marinai alla morte, tappando con la cera le orecchie dei compagni e facendosi legare all'albero della nave per poterlo ascoltare da solo. Poi passa tra due mostri — Scilla dalle sei teste, che ghermisce e divora sei dei suoi uomini, e il gorgo di Cariddi. Sull'isola del Sole, l'equipaggio affamato ignora il suo avvertimento e sgozza le sacre mandrie; per punizione Zeus fracassa la nave con un fulmine. Odisseo si salva da solo e va alla deriva fino all'isola di Calipso — dove la sua storia aveva avuto inizio." },
+  s_it:"Avvertito da Circe dei pericoli, Odisseo sopravvive alle Sirene, il cui canto attira i marinai alla morte, tappando con la cera le orecchie dei compagni e facendosi legare all'albero della nave per poterlo ascoltare da solo. Poi passa tra due mostri — Scilla dalle sei teste, che ghermisce e divora sei dei suoi uomini, e il gorgo di Cariddi. Sull'isola del Sole, l'equipaggio affamato ignora il suo avvertimento e sgozza le sacre mandrie; per punizione Zeus fracassa la nave con un fulmine. Odisseo si salva da solo e va alla deriva fino all'isola di Calipso — dove la sua storia aveva avuto inizio.",
+  images:[
+    { a:"waterhouse-sirens", en:"Ulysses and the Sirens — John William Waterhouse, 1891", it:"Ulisse e le Sirene — John William Waterhouse, 1891" },
+    { a:"draper-sirens", en:"Ulysses and the Sirens — Herbert James Draper, c. 1909", it:"Ulisse e le Sirene — Herbert James Draper, 1909 ca." },
+    { a:"siren-vase", en:"Odysseus and the Sirens — the 'Siren Vase', Attic red-figure, c. 480–470 BC, British Museum", it:"Odisseo e le Sirene — il 'Vaso delle Sirene', attico a figure rosse, 480–470 a.C. ca., British Museum" },
+    { a:"bardo-sirens", en:"Odysseus and the Sirens — Roman mosaic from Dougga, 2nd c. AD, Bardo Museum, Tunis", it:"Odisseo e le Sirene — mosaico romano da Dougga, II sec. d.C., Museo del Bardo, Tunisi" },
+    { v:756, en:"Odysseus cremates the body of his comrade Elpenor", it:"Odisseo crema il corpo del compagno Elpenore" },
+    { v:758, en:"The forbidden cattle of the Sun god", it:"Le mandrie proibite del dio Sole" }
+  ] },
 
-{ img:"13",
-  t_en:"The Return to Ithaca", t_it:"Il ritorno a Itaca",
-  cap_en:"The Phaeacians carry the sleeping Odysseus to Ithaca — from <em>The Works of Odysseus</em>, engraving after Theodoor van Thulden",
-  cap_it:"I Feaci portano a Itaca Odisseo addormentato — da <em>Le opere di Odisseo</em>, incisione da Theodoor van Thulden",
+{ t_en:"The Return to Ithaca", t_it:"Il ritorno a Itaca",
   s_en:"His long tale finished, Odysseus is loaded with gifts by the Phaeacians and carried home to Ithaca in one of their swift ships, arriving so deeply asleep that they lay him gently on the shore. (For helping him, Poseidon turns their returning ship to stone.) Waking on his own island after twenty years, Odysseus does not recognise it until Athena appears, reveals the truth, and disguises him as a ragged old beggar so he can enter his home unknown. Together they begin to plan revenge on the suitors.",
-  s_it:"Terminato il lungo racconto, Odisseo viene ricolmato di doni dai Feaci e riportato a Itaca su una delle loro navi veloci; arriva così profondamente addormentato che lo depongono con delicatezza sulla riva. (Per averlo aiutato, Poseidone trasforma in pietra la loro nave al ritorno.) Svegliandosi sulla propria isola dopo vent'anni, Odisseo non la riconosce, finché Atena non gli appare, gli svela la verità e lo traveste da vecchio mendicante cencioso perché possa entrare in casa senza essere riconosciuto. Insieme cominciano a preparare la vendetta contro i proci." },
+  s_it:"Terminato il lungo racconto, Odisseo viene ricolmato di doni dai Feaci e riportato a Itaca su una delle loro navi veloci; arriva così profondamente addormentato che lo depongono con delicatezza sulla riva. (Per averlo aiutato, Poseidone trasforma in pietra la loro nave al ritorno.) Svegliandosi sulla propria isola dopo vent'anni, Odisseo non la riconosce, finché Atena non gli appare, gli svela la verità e lo traveste da vecchio mendicante cencioso perché possa entrare in casa senza essere riconosciuto. Insieme cominciano a preparare la vendetta contro i proci.",
+  images:[
+    { v:761, en:"The Phaeacians carry the sleeping Odysseus to Ithaca", it:"I Feaci portano a Itaca Odisseo addormentato" },
+    { v:762, en:"Athena shows Odysseus his homeland of Ithaca", it:"Atena mostra a Odisseo la sua Itaca" },
+    { v:760, en:"Odysseus takes his leave of King Alcinous", it:"Odisseo si congeda dal re Alcinoo" }
+  ] },
 
-{ img:"14",
-  t_en:"The Faithful Swineherd", t_it:"Il fedele porcaro",
-  cap_en:"Odysseus in the hut of Eumaeus the swineherd — from <em>The Works of Odysseus</em>, engraving after Theodoor van Thulden",
-  cap_it:"Odisseo nella capanna del porcaro Eumeo — da <em>Le opere di Odisseo</em>, incisione da Theodoor van Thulden",
+{ t_en:"The Faithful Swineherd", t_it:"Il fedele porcaro",
   s_en:"Still disguised as a beggar, Odysseus seeks out his old and loyal swineherd, Eumaeus. Not recognising his master, Eumaeus nonetheless welcomes the ragged stranger with warm, unstinting hospitality and speaks bitterly of the suitors ruining the estate. Odysseus tests him with an invented life-story and is moved by his devotion. The chapter begins the poem's long, careful study of who is loyal and who is not — and of hospitality as the measure of a good person.",
-  s_it:"Ancora travestito da mendicante, Odisseo va in cerca del suo vecchio e fedele porcaro, Eumeo. Pur non riconoscendo il padrone, Eumeo accoglie lo straniero cencioso con calorosa e generosa ospitalità e parla con amarezza dei proci che rovinano la casa. Odisseo lo mette alla prova con una storia inventata della propria vita ed è commosso dalla sua devozione. Il libro avvia il lungo e attento esame del poema su chi è fedele e chi no — e sull'ospitalità come misura del valore di una persona." },
+  s_it:"Ancora travestito da mendicante, Odisseo va in cerca del suo vecchio e fedele porcaro, Eumeo. Pur non riconoscendo il padrone, Eumeo accoglie lo straniero cencioso con calorosa e generosa ospitalità e parla con amarezza dei proci che rovinano la casa. Odisseo lo mette alla prova con una storia inventata della propria vita ed è commosso dalla sua devozione. Il libro avvia il lungo e attento esame del poema su chi è fedele e chi no — e sull'ospitalità come misura del valore di una persona.",
+  images:[
+    { v:764, en:"Odysseus in the hut of Eumaeus the swineherd", it:"Odisseo nella capanna del porcaro Eumeo" }
+  ] },
 
-{ img:"15",
-  t_en:"Telemachus Returns", t_it:"Il ritorno di Telemaco",
-  cap_en:"The voyage of Odysseus — from <em>The Works of Odysseus</em>, engraving after Theodoor van Thulden",
-  cap_it:"La navigazione di Odisseo — da <em>Le opere di Odisseo</em>, incisione da Theodoor van Thulden",
+{ t_en:"Telemachus Returns", t_it:"Il ritorno di Telemaco",
   s_en:"Athena sends Telemachus hurrying home from Sparta, warning him to avoid the suitors' ambush waiting at sea — which he does, landing safely on a quiet part of the coast. Meanwhile, in the hut, Eumaeus tells the disguised Odysseus the story of his own life: how he was born a prince but was stolen and sold into slavery as a child. Telemachus makes his way straight to the swineherd's hut, setting the stage for the reunion to come.",
-  s_it:"Atena fa affrettare Telemaco nel ritorno da Sparta, avvertendolo di evitare l'agguato dei proci in agguato per mare — cosa che riesce a fare, sbarcando al sicuro in un tratto tranquillo della costa. Nel frattempo, nella capanna, Eumeo racconta a Odisseo travestito la storia della propria vita: come, nato principe, fu rapito e venduto schiavo da bambino. Telemaco si dirige subito alla capanna del porcaro, preparando il terreno per l'incontro che sta per venire." },
+  s_it:"Atena fa affrettare Telemaco nel ritorno da Sparta, avvertendolo di evitare l'agguato dei proci in agguato per mare — cosa che riesce a fare, sbarcando al sicuro in un tratto tranquillo della costa. Nel frattempo, nella capanna, Eumeo racconta a Odisseo travestito la storia della propria vita: come, nato principe, fu rapito e venduto schiavo da bambino. Telemaco si dirige subito alla capanna del porcaro, preparando il terreno per l'incontro che sta per venire.",
+  images:[
+    { v:746, en:"Odysseus's ship at sea", it:"La nave di Odisseo in mare" }
+  ] },
 
-{ img:"16",
-  t_en:"Father and Son", t_it:"Padre e figlio",
-  cap_en:"Athena restores Odysseus in the likeness that reveals him to Telemachus — from <em>The Works of Odysseus</em>, after Theodoor van Thulden",
-  cap_it:"Atena ridona a Odisseo l'aspetto che lo rivela a Telemaco — da <em>Le opere di Odisseo</em>, da Theodoor van Thulden",
+{ t_en:"Father and Son", t_it:"Padre e figlio",
   s_en:"At the swineherd's hut, Telemachus meets the ragged stranger. When Eumaeus steps out, Athena restores Odysseus to his true form; at first Telemachus takes him for a god, but Odysseus tells him the truth, and father and son embrace and weep after twenty years apart. Sworn to secrecy, they begin plotting together how to overthrow the many suitors — deciding that Odysseus will stay disguised, and that they will first hide the weapons kept in the hall.",
-  s_it:"Nella capanna del porcaro, Telemaco incontra lo straniero cencioso. Quando Eumeo esce, Atena ridona a Odisseo il suo vero aspetto; dapprima Telemaco lo scambia per un dio, ma Odisseo gli dice la verità, e padre e figlio si abbracciano piangendo dopo vent'anni di lontananza. Vincolatisi al segreto, cominciano a tramare insieme come rovesciare i numerosi proci — decidendo che Odisseo resterà travestito e che per prima cosa nasconderanno le armi custodite nella sala." },
+  s_it:"Nella capanna del porcaro, Telemaco incontra lo straniero cencioso. Quando Eumeo esce, Atena ridona a Odisseo il suo vero aspetto; dapprima Telemaco lo scambia per un dio, ma Odisseo gli dice la verità, e padre e figlio si abbracciano piangendo dopo vent'anni di lontananza. Vincolatisi al segreto, cominciano a tramare insieme come rovesciare i numerosi proci — decidendo che Odisseo resterà travestito e che per prima cosa nasconderanno le armi custodite nella sala.",
+  images:[
+    { v:763, en:"Athena restores Odysseus, revealing him to Telemachus", it:"Atena ridona a Odisseo il suo aspetto, rivelandolo a Telemaco" }
+  ] },
 
-{ img:"17",
-  t_en:"The Beggar in the Palace", t_it:"Il mendicante nella reggia",
-  cap_en:"Odysseus recognised by his old dog Argus — from <em>The Works of Odysseus</em>, engraving after Theodoor van Thulden",
-  cap_it:"Odisseo riconosciuto dal vecchio cane Argo — da <em>Le opere di Odisseo</em>, incisione da Theodoor van Thulden",
+{ t_en:"The Beggar in the Palace", t_it:"Il mendicante nella reggia",
   s_en:"Odysseus, again in his beggar's disguise, walks to his own palace, enduring insults and a kick from a goatherd along the way. As he reaches the courtyard, his old hunting dog, Argos — neglected and lying on a dung heap — recognises his master after twenty years, wags his tail once, and dies. Inside the hall, Odysseus begs among the feasting suitors, who mock and abuse him; their cruelty to a poor stranger marks them, in the poem's eyes, for their coming doom.",
-  s_it:"Odisseo, di nuovo nei panni del mendicante, si incammina verso la propria reggia, subendo insulti e il calcio di un capraio lungo la strada. Giunto al cortile, il suo vecchio cane da caccia, Argo — trascurato e disteso su un mucchio di letame — riconosce il padrone dopo vent'anni, scodinzola un'ultima volta e muore. Nella sala, Odisseo mendica tra i proci a banchetto, che lo scherniscono e lo maltrattano; la loro crudeltà verso un povero straniero li segna, agli occhi del poema, per la rovina che li attende." },
+  s_it:"Odisseo, di nuovo nei panni del mendicante, si incammina verso la propria reggia, subendo insulti e il calcio di un capraio lungo la strada. Giunto al cortile, il suo vecchio cane da caccia, Argo — trascurato e disteso su un mucchio di letame — riconosce il padrone dopo vent'anni, scodinzola un'ultima volta e muore. Nella sala, Odisseo mendica tra i proci a banchetto, che lo scherniscono e lo maltrattano; la loro crudeltà verso un povero straniero li segna, agli occhi del poema, per la rovina che li attende.",
+  images:[
+    { a:"flaxman-argos", en:"Odysseus and his dog Argus — John Flaxman, engraving, 1805", it:"Odisseo e il cane Argo — John Flaxman, incisione, 1805" },
+    { v:765, en:"Odysseus recognised by his old dog Argus", it:"Odisseo riconosciuto dal vecchio cane Argo" },
+    { v:766, en:"The disguised Odysseus begs among the suitors", it:"Odisseo travestito mendica tra i proci" }
+  ] },
 
-{ img:"18",
-  t_en:"The Beggar Irus", t_it:"Il mendicante Iro",
-  cap_en:"The fight between Odysseus and Irus — from <em>The Works of Odysseus</em>, engraving after Theodoor van Thulden",
-  cap_it:"La lotta fra Odisseo e Iro — da <em>Le opere di Odisseo</em>, incisione da Theodoor van Thulden",
+{ t_en:"The Beggar Irus", t_it:"Il mendicante Iro",
   s_en:"A local beggar named Irus, jealous of a rival, picks a fight with the disguised Odysseus; egged on by the suitors, the two square off, and Odysseus fells him with a single blow. Penelope then appears before the suitors and, prompted by Athena, cleverly draws expensive gifts out of them while gently rebuking their behaviour. Odysseus keeps watching, quietly noting which servants and suitors are decent and which are cruel, and biding his time.",
-  s_it:"Un mendicante del luogo di nome Iro, geloso di un rivale, attacca briga con Odisseo travestito; incitati dai proci, i due si affrontano, e Odisseo lo abbatte con un solo colpo. Penelope compare poi davanti ai proci e, spinta da Atena, con abilità estorce loro doni preziosi rimproverandone con garbo la condotta. Odisseo continua a osservare, annotando in silenzio quali servi e quali proci siano onesti e quali crudeli, in attesa del momento giusto." },
+  s_it:"Un mendicante del luogo di nome Iro, geloso di un rivale, attacca briga con Odisseo travestito; incitati dai proci, i due si affrontano, e Odisseo lo abbatte con un solo colpo. Penelope compare poi davanti ai proci e, spinta da Atena, con abilità estorce loro doni preziosi rimproverandone con garbo la condotta. Odisseo continua a osservare, annotando in silenzio quali servi e quali proci siano onesti e quali crudeli, in attesa del momento giusto.",
+  images:[
+    { v:768, en:"The fight between Odysseus and the beggar Irus", it:"La lotta tra Odisseo e il mendicante Iro" }
+  ] },
 
-{ img:"19",
-  t_en:"The Scar", t_it:"La cicatrice",
-  cap_en:"Penelope with the Suitors — Pinturicchio, c. 1509",
-  cap_it:"Penelope e i Proci — Pinturicchio, 1509 ca.",
+{ t_en:"The Scar", t_it:"La cicatrice",
   s_en:"That night Odysseus and Penelope talk at length by the fire. Still disguised, he comforts her with the promise that her husband will soon return. When his old nurse, Eurycleia, washes the stranger's feet, she recognises an old scar on his leg and realises with a shock who he is — but Odysseus swears her to silence. Penelope, sensing the time is right (and not yet knowing the beggar is her husband), resolves to set the suitors a contest: to string Odysseus's mighty bow and shoot an arrow through a line of twelve axe-heads.",
-  s_it:"Quella notte Odisseo e Penelope conversano a lungo accanto al fuoco. Ancora travestito, la conforta con la promessa che lo sposo tornerà presto. Quando la vecchia nutrice Euriclea lava i piedi allo straniero, riconosce una vecchia cicatrice sulla gamba e capisce con un sussulto chi egli sia — ma Odisseo la vincola al silenzio. Penelope, sentendo giunto il momento (e ignorando ancora che il mendicante è suo marito), decide di indire una gara per i proci: tendere il possente arco di Odisseo e scoccare una freccia attraverso una fila di dodici scuri." },
+  s_it:"Quella notte Odisseo e Penelope conversano a lungo accanto al fuoco. Ancora travestito, la conforta con la promessa che lo sposo tornerà presto. Quando la vecchia nutrice Euriclea lava i piedi allo straniero, riconosce una vecchia cicatrice sulla gamba e capisce con un sussulto chi egli sia — ma Odisseo la vincola al silenzio. Penelope, sentendo giunto il momento (e ignorando ancora che il mendicante è suo marito), decide di indire una gara per i proci: tendere il possente arco di Odisseo e scoccare una freccia attraverso una fila di dodici scuri.",
+  images:[
+    { a:"pinturicchio-penelope", en:"Penelope at her loom, with the Suitors — Pinturicchio, c. 1509", it:"Penelope al telaio, con i Proci — Pinturicchio, 1509 ca." },
+    { a:"waterhouse-penelope", en:"Penelope and the Suitors — John William Waterhouse, 1912", it:"Penelope e i Proci — John William Waterhouse, 1912" },
+    { a:"eurycleia-skyphos", en:"Eurycleia recognises Odysseus by his scar as she washes his feet — Attic red-figure skyphos, Penelope Painter, c. 440 BC, Chiusi", it:"Euriclea riconosce Odisseo dalla cicatrice mentre gli lava i piedi — skyphos attico a figure rosse, Pittore di Penelope, 440 a.C. ca., Chiusi" }
+  ] },
 
-{ img:"20",
-  t_en:"The Eve of Vengeance", t_it:"La vigilia della vendetta",
-  cap_en:"Odysseus as a beggar at the door of his own house — from <em>The Works of Odysseus</em>, after Theodoor van Thulden",
-  cap_it:"Odisseo mendicante alla porta della propria casa — da <em>Le opere di Odisseo</em>, da Theodoor van Thulden",
+{ t_en:"The Eve of Vengeance", t_it:"La vigilia della vendetta",
   s_en:"On the night before the reckoning, Odysseus lies awake, churning with anger and doubt, until Athena appears to reassure him that with her at his side no odds are too great. Morning brings a string of omens pointing to the suitors' doom. During the day's feast the suitors grow more insolent than ever, hurling an ox-hoof at the beggar; a visiting seer suddenly sees the hall running with blood and the walls dripping, and flees — but the suitors only laugh. The tension is wound tight for what is about to come.",
-  s_it:"La notte prima della resa dei conti, Odisseo giace insonne, tormentato dall'ira e dal dubbio, finché Atena non gli appare per rassicurarlo che, con lei al fianco, nessuna avversità è troppo grande. Il mattino porta una serie di presagi che annunciano la rovina dei proci. Durante il banchetto del giorno i proci si fanno più insolenti che mai, scagliando uno zoccolo di bue contro il mendicante; un indovino in visita vede all'improvviso la sala grondare di sangue e le pareti stillare, e fugge — ma i proci si limitano a ridere. La tensione è tesa all'estremo per ciò che sta per accadere." },
+  s_it:"La notte prima della resa dei conti, Odisseo giace insonne, tormentato dall'ira e dal dubbio, finché Atena non gli appare per rassicurarlo che, con lei al fianco, nessuna avversità è troppo grande. Il mattino porta una serie di presagi che annunciano la rovina dei proci. Durante il banchetto del giorno i proci si fanno più insolenti che mai, scagliando uno zoccolo di bue contro il mendicante; un indovino in visita vede all'improvviso la sala grondare di sangue e le pareti stillare, e fugge — ma i proci si limitano a ridere. La tensione è tesa all'estremo per ciò che sta per accadere.",
+  images:[
+    { v:767, en:"Odysseus as a beggar at the door of his own house", it:"Odisseo mendicante alla porta della propria casa" }
+  ] },
 
-{ img:"21",
-  t_en:"The Contest of the Bow", t_it:"La gara dell'arco",
-  cap_en:"Odysseus shoots the arrow through the twelve rings — from <em>The Works of Odysseus</em>, after Theodoor van Thulden",
-  cap_it:"Odisseo scaglia la freccia attraverso i dodici anelli — da <em>Le opere di Odisseo</em>, da Theodoor van Thulden",
+{ t_en:"The Contest of the Bow", t_it:"La gara dell'arco",
   s_en:"Penelope brings out Odysseus's great bow and announces the contest: whoever can string it and shoot an arrow cleanly through twelve axe-heads will have her hand. One after another the suitors strain and fail; the bow will not bend for them. The disguised Odysseus quietly asks for a turn. Over the suitors' furious objections — and after secretly telling his few loyal men to lock the doors — he strings the great bow with ease and sends an arrow straight through all twelve axes. The true king has announced himself.",
-  s_it:"Penelope porta fuori il grande arco di Odisseo e annuncia la gara: chi riuscirà a tenderlo e a scoccare una freccia attraverso dodici scuri avrà la sua mano. Uno dopo l'altro i proci si sforzano e falliscono; l'arco non si piega per loro. Odisseo travestito chiede con calma di provare. Tra le furiose proteste dei proci — e dopo aver segretamente ordinato ai suoi pochi fedeli di sbarrare le porte — tende il grande arco senza sforzo e manda una freccia dritta attraverso tutte e dodici le scuri. Il vero re si è annunciato." },
+  s_it:"Penelope porta fuori il grande arco di Odisseo e annuncia la gara: chi riuscirà a tenderlo e a scoccare una freccia attraverso dodici scuri avrà la sua mano. Uno dopo l'altro i proci si sforzano e falliscono; l'arco non si piega per loro. Odisseo travestito chiede con calma di provare. Tra le furiose proteste dei proci — e dopo aver segretamente ordinato ai suoi pochi fedeli di sbarrare le porte — tende il grande arco senza sforzo e manda una freccia dritta attraverso tutte e dodici le scuri. Il vero re si è annunciato.",
+  images:[
+    { v:769, en:"Athena urges Odysseus to ask for the bow", it:"Atena esorta Odisseo a chiedere l'arco" },
+    { v:770, en:"Odysseus shoots the arrow through the twelve axes", it:"Odisseo scaglia la freccia attraverso le dodici scuri" }
+  ] },
 
-{ img:"22",
-  t_en:"The Slaughter of the Suitors", t_it:"La strage dei proci",
-  cap_en:"Odysseus and the Suitors — Lovis Corinth, 1919",
-  cap_it:"Odisseo e i proci — Lovis Corinth, 1919",
+{ t_en:"The Slaughter of the Suitors", t_it:"La strage dei proci",
   s_en:"Odysseus throws off his rags and leaps to the threshold. With Telemachus and two loyal herdsmen at his side — and Athena's help — he turns the bow on the suitors and, in a furious battle through the great hall, kills them all, repaying years of arrogance and abuse. The disloyal maidservants who had sided with the suitors are put to death; the faithful servants are spared and weep with joy. The house is at last cleansed of its invaders.",
-  s_it:"Odisseo getta via i cenci e balza sulla soglia. Con Telemaco e due fedeli pastori al fianco — e l'aiuto di Atena — rivolge l'arco contro i proci e, in una furiosa battaglia attraverso la grande sala, li uccide tutti, ripagando anni di arroganza e soprusi. Le ancelle sleali che avevano parteggiato per i proci vengono messe a morte; i servi fedeli sono risparmiati e piangono di gioia. La casa è finalmente purificata dagli invasori." },
+  s_it:"Odisseo getta via i cenci e balza sulla soglia. Con Telemaco e due fedeli pastori al fianco — e l'aiuto di Atena — rivolge l'arco contro i proci e, in una furiosa battaglia attraverso la grande sala, li uccide tutti, ripagando anni di arroganza e soprusi. Le ancelle sleali che avevano parteggiato per i proci vengono messe a morte; i servi fedeli sono risparmiati e piangono di gioia. La casa è finalmente purificata dagli invasori.",
+  images:[
+    { a:"corinth-suitors", en:"Odysseus and the Suitors — Lovis Corinth, 1919", it:"Odisseo e i proci — Lovis Corinth, 1919" },
+    { a:"degeorge-suitors", en:"Ulysses and Telemachus slay the suitors — Thomas Degeorge, 1812", it:"Ulisse e Telemaco uccidono i proci — Thomas Degeorge, 1812" },
+    { a:"slaughter-skyphos", en:"Odysseus slays the suitors — Attic red-figure skyphos, Penelope Painter, c. 440 BC", it:"Odisseo uccide i proci — skyphos attico a figure rosse, Pittore di Penelope, 440 a.C. ca." },
+    { v:771, en:"Odysseus strikes down a suitor with his bow", it:"Odisseo abbatte un procio con l'arco" },
+    { v:772, en:"Odysseus and Telemachus slay the suitors", it:"Odisseo e Telemaco uccidono i proci" },
+    { v:773, en:"The punishment of the disloyal maidservants", it:"La punizione delle ancelle sleali" }
+  ] },
 
-{ img:"23",
-  t_en:"Penelope's Test", t_it:"La prova di Penelope",
-  cap_en:"Odysseus and Penelope — Johann Heinrich Wilhelm Tischbein, 1802",
-  cap_it:"Odisseo e Penelope — Johann Heinrich Wilhelm Tischbein, 1802",
+{ t_en:"Penelope's Test", t_it:"La prova di Penelope",
   s_en:"The old nurse runs to tell Penelope that her husband has returned and has killed the suitors — but the cautious queen, guarding her heart after twenty years of false hopes, refuses to believe it. To test the stranger, she casually orders that their marriage bed be moved out of the bedchamber. Odysseus protests: the bed cannot be moved, because he built it himself around a living olive tree still rooted in the ground — a secret only the two of them share. At these words Penelope knows him at last, and the long-parted husband and wife are reunited in tears.",
-  s_it:"La vecchia nutrice corre a dire a Penelope che lo sposo è tornato e ha ucciso i proci — ma la prudente regina, che custodisce il proprio cuore dopo vent'anni di false speranze, si rifiuta di crederle. Per mettere alla prova lo straniero, ordina con noncuranza che il letto nuziale venga spostato fuori dalla camera. Odisseo protesta: il letto non può essere spostato, perché lo costruì lui stesso attorno a un ulivo vivo ancora radicato nel terreno — un segreto noto solo a loro due. A queste parole Penelope lo riconosce finalmente, e i coniugi a lungo separati si riabbracciano in lacrime." },
+  s_it:"La vecchia nutrice corre a dire a Penelope che lo sposo è tornato e ha ucciso i proci — ma la prudente regina, che custodisce il proprio cuore dopo vent'anni di false speranze, si rifiuta di crederle. Per mettere alla prova lo straniero, ordina con noncuranza che il letto nuziale venga spostato fuori dalla camera. Odisseo protesta: il letto non può essere spostato, perché lo costruì lui stesso attorno a un ulivo vivo ancora radicato nel terreno — un segreto noto solo a loro due. A queste parole Penelope lo riconosce finalmente, e i coniugi a lungo separati si riabbracciano in lacrime.",
+  images:[
+    { a:"tischbein-reunion", en:"Odysseus and Penelope — Johann Heinrich Wilhelm Tischbein, 1802", it:"Odisseo e Penelope — Johann Heinrich Wilhelm Tischbein, 1802" },
+    { a:"primaticcio-penelope", en:"Ulysses and Penelope — Francesco Primaticcio, c. 1560", it:"Ulisse e Penelope — Francesco Primaticcio, 1560 ca." },
+    { a:"pompeii-penelope", en:"Odysseus and Penelope — Roman fresco from the Macellum of Pompeii, 1st c. AD", it:"Odisseo e Penelope — affresco romano dal Macellum di Pompei, I sec. d.C." },
+    { v:780, en:"Penelope doubts that the stranger is Odysseus", it:"Penelope dubita che lo straniero sia Odisseo" },
+    { v:777, en:"Odysseus and Penelope embrace", it:"Odisseo e Penelope si abbracciano" },
+    { v:779, en:"Odysseus tells Penelope of his adventures", it:"Odisseo racconta a Penelope le sue avventure" }
+  ] },
 
-{ img:"24",
-  t_en:"Peace in Ithaca", t_it:"La pace a Itaca",
-  cap_en:"Odysseus embraces his father Laertes in the vineyard — from <em>The Works of Odysseus</em>, after Theodoor van Thulden",
-  cap_it:"Odisseo abbraccia il padre Laerte nella vigna — da <em>Le opere di Odisseo</em>, da Theodoor van Thulden",
+{ t_en:"Peace in Ithaca", t_it:"La pace a Itaca",
   s_en:"The souls of the slain suitors are led down to the Underworld, where they tell their story among the ghosts of Troy. In the countryside, Odysseus finds his aged father, Laertes, worn down by grief and toiling in his vineyard, and reveals himself with proofs only a son could know. But the suitors' angry families gather to take revenge, and a final fight begins — until Athena and Zeus intervene, stopping the bloodshed and binding both sides to a lasting peace. Odysseus is home, his family whole and his household restored.",
-  s_it:"Le anime dei proci uccisi vengono condotte nell'oltretomba, dove raccontano la loro vicenda tra le ombre di Troia. In campagna, Odisseo ritrova l'anziano padre Laerte, piegato dal dolore e intento a faticare nella sua vigna, e si rivela a lui con prove che solo un figlio potrebbe conoscere. Ma le famiglie adirate dei proci si radunano per vendicarsi, e comincia uno scontro finale — finché Atena e Zeus non intervengono, ponendo fine allo spargimento di sangue e vincolando entrambe le parti a una pace duratura. Odisseo è a casa: la famiglia riunita e la sua casa restaurata." }
+  s_it:"Le anime dei proci uccisi vengono condotte nell'oltretomba, dove raccontano la loro vicenda tra le ombre di Troia. In campagna, Odisseo ritrova l'anziano padre Laerte, piegato dal dolore e intento a faticare nella sua vigna, e si rivela a lui con prove che solo un figlio potrebbe conoscere. Ma le famiglie adirate dei proci si radunano per vendicarsi, e comincia uno scontro finale — finché Atena e Zeus non intervengono, ponendo fine allo spargimento di sangue e vincolando entrambe le parti a una pace duratura. Odisseo è a casa: la famiglia riunita e la sua casa restaurata.",
+  images:[
+    { v:784, en:"Odysseus embraces his father Laertes in the vineyard", it:"Odisseo abbraccia il padre Laerte nella vigna" },
+    { v:782, en:"Odysseus and Telemachus set out for Laertes' farm", it:"Odisseo e Telemaco si dirigono alla fattoria di Laerte" },
+    { v:787, en:"The suitors' kinsmen attack the house of Laertes", it:"I parenti dei proci assaltano la casa di Laerte" },
+    { v:788, en:"Zeus and Athena halt the fighting", it:"Zeus e Atena fermano lo scontro" },
+    { v:789, en:"Reconciliation between Odysseus and the men of Ithaca", it:"La riconciliazione tra Odisseo e gli Itacesi" }
+  ] }
 ];
 
-/* ---------- Rendering ---------- */
+/* ---------- Helpers ---------- */
 const root = document.documentElement;
 let lang = localStorage.getItem("ody-lang") || "en";
 let theme = localStorage.getItem("ody-theme"); // null = follow system
 
+function stripTags(s){ return s.replace(/<[^>]*>/g, ""); }
+
+function imgList(b) {
+  const suffix = STR[lang].seriesSuffix;
+  return b.images.map(im => {
+    if (im.v !== undefined) {
+      const scene = lang === "it" ? im.it : im.en;
+      return { src: `images/vt/${im.v}.jpg`, cap: scene + " — " + suffix };
+    }
+    return { src: `images/art/${im.a}.jpg`, cap: lang === "it" ? im.it : im.en };
+  });
+}
+
+function roman(n) {
+  const map = [["X",10],["IX",9],["V",5],["IV",4],["I",1]];
+  let r = "", x = n;
+  for (const [sym, val] of map) while (x >= val) { r += sym; x -= val; }
+  return r;
+}
+
+/* ---------- Rendering ---------- */
 function applyTheme() {
   if (theme === "light" || theme === "dark") root.setAttribute("data-theme", theme);
   else root.removeAttribute("data-theme");
@@ -411,8 +517,7 @@ function renderStatic() {
   });
   document.getElementById("intro").innerHTML = s.intro.map(p => "<p>" + p + "</p>").join("");
   document.getElementById("creditsText").innerHTML = s.credits;
-  document.querySelectorAll(".lang button").forEach(b =>
-    b.classList.toggle("active", b.dataset.lang === lang));
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
 }
 
 function renderChapters() {
@@ -422,9 +527,23 @@ function renderChapters() {
     const n = i + 1;
     const title = lang === "it" ? b.t_it : b.t_en;
     const summary = lang === "it" ? b.s_it : b.s_en;
-    const cap = lang === "it" ? b.cap_it : b.cap_en;
+    const imgs = imgList(b);
     const open = openSet.has(String(n)) ? " open" : "";
-    const alt = (lang === "it" ? "Libro " : "Book ") + n + " — " + title;
+
+    const feature = imgs[0];
+    let media = `<figure class="feature" data-book="${n}" data-idx="0">
+        <img src="${feature.src}" alt="${stripTags(feature.cap)}" loading="lazy">
+        <figcaption>${feature.cap}</figcaption>
+      </figure>`;
+    if (imgs.length > 1) {
+      const cells = imgs.slice(1).map((im, k) =>
+        `<figure data-book="${n}" data-idx="${k+1}">
+           <img src="${im.src}" alt="${stripTags(im.cap)}" loading="lazy">
+         </figure>`).join("");
+      media += `<div class="grid">${cells}</div>`;
+    }
+    const galleryNote = imgs.length > 1 ? `<p class="gallery-note">${s.galleryNote}</p>` : "";
+
     return `<details class="chapter" data-n="${n}"${open}>
       <summary>
         <span class="num">${s.bookWord} ${roman(n)}</span>
@@ -432,10 +551,8 @@ function renderChapters() {
         <span class="chev">▾</span>
       </summary>
       <div class="ch-body">
-        <figure class="art">
-          <img src="images/${b.img}.jpg" alt="${alt}" loading="lazy">
-          <figcaption>${cap}</figcaption>
-        </figure>
+        ${media}
+        ${galleryNote}
         <p>${summary}</p>
       </div>
     </details>`;
@@ -443,12 +560,6 @@ function renderChapters() {
   document.getElementById("chapters").innerHTML = html;
 }
 
-function roman(n) {
-  const map = [["X",10],["IX",9],["V",5],["IV",4],["I",1]];
-  let r = "", x = n;
-  for (const [sym, val] of map) while (x >= val) { r += sym; x -= val; }
-  return r;
-}
 function allOpen() {
   const all = document.querySelectorAll("details.chapter");
   return all.length > 0 && [...all].every(d => d.open);
@@ -456,6 +567,50 @@ function allOpen() {
 function refreshExpandLabel() {
   document.getElementById("expandBtn").textContent = allOpen() ? STR[lang].collapseAll : STR[lang].expandAll;
 }
+
+/* ---------- Lightbox ---------- */
+const lb = document.getElementById("lb");
+const lbImg = document.getElementById("lbImg");
+const lbCap = document.getElementById("lbCap");
+const lbCount = document.getElementById("lbCount");
+let lbImages = [], lbIndex = 0;
+
+function openLightbox(bookNum, idx) {
+  lbImages = imgList(BOOKS[bookNum - 1]);
+  lbIndex = idx;
+  showLbImage();
+  lb.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function showLbImage() {
+  const im = lbImages[lbIndex];
+  lbImg.src = im.src;
+  lbImg.alt = stripTags(im.cap);
+  lbCap.innerHTML = im.cap;
+  lbCount.textContent = (lbIndex + 1) + " / " + lbImages.length;
+  document.getElementById("lbPrev").style.visibility = lbImages.length > 1 ? "visible" : "hidden";
+  document.getElementById("lbNext").style.visibility = lbImages.length > 1 ? "visible" : "hidden";
+}
+function closeLightbox() { lb.classList.remove("open"); document.body.style.overflow = ""; }
+function lbStep(d) { lbIndex = (lbIndex + d + lbImages.length) % lbImages.length; showLbImage(); }
+
+document.getElementById("lbClose").addEventListener("click", closeLightbox);
+document.getElementById("lbPrev").addEventListener("click", () => lbStep(-1));
+document.getElementById("lbNext").addEventListener("click", () => lbStep(1));
+lb.addEventListener("click", e => { if (e.target === lb) closeLightbox(); });
+document.addEventListener("keydown", e => {
+  if (!lb.classList.contains("open")) return;
+  if (e.key === "Escape") closeLightbox();
+  else if (e.key === "ArrowLeft") lbStep(-1);
+  else if (e.key === "ArrowRight") lbStep(1);
+});
+
+/* Delegate clicks on any chapter image */
+document.getElementById("chapters").addEventListener("click", e => {
+  const fig = e.target.closest("figure[data-book]");
+  if (!fig) return;
+  openLightbox(parseInt(fig.dataset.book, 10), parseInt(fig.dataset.idx, 10));
+});
 
 /* ---------- Events ---------- */
 document.querySelectorAll(".lang button").forEach(b =>
@@ -476,7 +631,6 @@ document.getElementById("expandBtn").addEventListener("click", () => {
   document.querySelectorAll("details.chapter").forEach(d => d.open = open);
   refreshExpandLabel();
 });
-
 document.getElementById("chapters").addEventListener("toggle", refreshExpandLabel, true);
 
 /* ---------- Init ---------- */
