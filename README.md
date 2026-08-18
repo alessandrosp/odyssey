@@ -54,9 +54,9 @@ Rijksmuseum. Three kinds of source are mixed:
 - The complete engraving cycle **_The Works of Odysseus_ (*Les Travaux d'Ulysse*)**
   after **Theodoor van Thulden** (17th c.), plus two Rijksmuseum engravings for the
   Telemachus books.
-- **Ancient art**, to show real Greek/Roman material culture — the Eleusis amphora,
-  the Siren Vase, the Chiusi "Penelope Painter" skyphoi, the Bardo mosaic, Nestor's
-  Cup, and frescoes from Pylos, Pompeii and Paestum.
+- **Ancient art** that depicts the actual episodes — the Eleusis amphora (blinding
+  of Polyphemus), the Siren Vase, the Chiusi "Penelope Painter" skyphoi (the scar
+  recognition and the slaughter), the Bardo mosaic, and a Roman fresco from Pompeii.
 
 Each image's title and source are shown in its caption. Files live in
 `images/art/<name>.jpg` and `images/vt/<plate-number>.jpg`; each book's image list
