@@ -82,14 +82,29 @@
   }
   .btn:hover { border-color: var(--accent-soft); }
   .btn:active { transform: translateY(1px); }
-  .lang { padding: 0; overflow: hidden; }
-  .lang button {
+  /* Segmented toggles (language + theme) — same component, sliding thumb */
+  .seg {
+    position: relative; display: inline-flex; align-items: stretch;
+    background: var(--bg-elev); border: 1px solid var(--line);
+    border-radius: 999px; padding: 3px;
+  }
+  .seg-thumb {
+    position: absolute; top: 3px; bottom: 3px; left: 3px;
+    width: calc(50% - 3px); background: var(--accent); border-radius: 999px;
+    transition: transform .24s cubic-bezier(.4,0,.2,1); z-index: 0;
+  }
+  .seg[data-active="1"] .seg-thumb { transform: translateX(100%); }
+  .seg button {
+    position: relative; z-index: 1;
+    flex: 1 0 auto; min-width: 38px; text-align: center;
     font-family: var(--display); font-size: 12px; letter-spacing: .1em; font-weight: 600;
     border: none; background: transparent; color: var(--muted);
-    padding: 8px 12px; cursor: pointer;
+    padding: 7px 12px; cursor: pointer; line-height: 1;
+    transition: color .2s ease;
   }
-  .lang button.active { background: var(--accent); color: #fff; }
-  :root[data-theme="dark"] .lang button.active { color: #15120e; }
+  .seg button.active { color: #fff; }
+  :root[data-theme="dark"] .seg button.active { color: #15120e; }
+  #themeSeg button { font-size: 14px; letter-spacing: 0; }
 
   /* Layout */
   main { max-width: 780px; margin: 0 auto; padding: clamp(30px,6vw,68px) clamp(16px,5vw,40px) 96px; }
@@ -151,6 +166,21 @@
   .grid figure:hover img { transform: scale(1.02); filter: brightness(1.05); }
   .gallery-note { font-size: 14px; color: var(--muted); font-style: italic; margin: -6px 0 16px; }
 
+  /* "You may want to know" context box */
+  .know {
+    margin: 24px 0 4px; padding: 18px 22px;
+    background: color-mix(in srgb, var(--accent) 6%, var(--bg-elev));
+    border: 1px solid var(--line); border-left: 3px solid var(--accent);
+    border-radius: 8px;
+  }
+  .know h4 {
+    margin: 0 0 12px; font-family: var(--display); font-weight: 600;
+    font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent);
+  }
+  .know ul { margin: 0; padding-left: 1.15em; }
+  .know li { margin: 0 0 .65em; font-size: 17px; line-height: 1.55; }
+  .know li:last-child { margin-bottom: 0; }
+
   .expand-all { margin: 20px 0 4px; }
 
   footer {
@@ -186,11 +216,16 @@
 <header class="bar">
   <span class="brand" data-i="brand">The Odyssey</span>
   <div class="controls">
-    <span class="lang btn" role="group" aria-label="Language">
-      <button data-lang="en" class="active">EN</button>
+    <div class="seg" id="langSeg" role="group" aria-label="Language">
+      <span class="seg-thumb"></span>
+      <button data-lang="en">EN</button>
       <button data-lang="it">IT</button>
-    </span>
-    <button class="btn theme" id="themeBtn" aria-label="Toggle theme"><span id="themeIcon">☾</span></button>
+    </div>
+    <div class="seg" id="themeSeg" role="group" aria-label="Theme">
+      <span class="seg-thumb"></span>
+      <button data-theme="light" aria-label="Light mode">☀</button>
+      <button data-theme="dark" aria-label="Dark mode">☾</button>
+    </div>
   </div>
 </header>
 
@@ -227,6 +262,7 @@ const STR = {
     brand: "The Odyssey", title: "The Odyssey", subtitle: "Homer · a companion in 24 books",
     chaptersLabel: "The Books", expandAll: "Expand all", collapseAll: "Collapse all", bookWord: "Book",
     galleryNote: "Tap any image to view it larger.",
+    knowLabel: "You may want to know",
     seriesSuffix: "engraving from <em>The Works of Odysseus</em> (after Theodoor van Thulden, 17th&nbsp;c.)",
     intro: [
       "The <em>Odyssey</em> is an ancient Greek epic poem attributed to Homer, composed around the 8th century BC. It follows Odysseus, king of the island of Ithaca, through the ten long years he struggles to reach home after the fall of Troy.",
@@ -239,6 +275,7 @@ const STR = {
     brand: "L'Odissea", title: "L'Odissea", subtitle: "Omero · una guida in 24 libri",
     chaptersLabel: "I Libri", expandAll: "Espandi tutto", collapseAll: "Comprimi tutto", bookWord: "Libro",
     galleryNote: "Tocca un'immagine per ingrandirla.",
+    knowLabel: "Cose da sapere",
     seriesSuffix: "incisione da <em>Le opere di Odisseo</em> (da Theodoor van Thulden, XVII&nbsp;sec.)",
     intro: [
       "L'<em>Odissea</em> è un poema epico dell'antica Grecia attribuito a Omero, composto intorno all'VIII secolo a.C. Racconta di Odisseo (Ulisse), re dell'isola di Itaca, e dei dieci lunghi anni in cui lotta per tornare a casa dopo la caduta di Troia.",
@@ -466,6 +503,253 @@ const BOOKS = [
   ] }
 ];
 
+/* ---------- "You may want to know": accurate context, one array per book ---------- */
+const KNOW = [
+{ en:[
+  "The poem opens <em>in medias res</em> — 'in the middle of things.' The Trojan War and most of Odysseus's wanderings are already over; Homer starts the story near its end and fills in the earlier events later through flashback.",
+  "Scholars call Books 1–4 the <em>Telemachy</em>, because they follow Telemachus rather than Odysseus. His growth from a passive boy into a young man mirrors his father's journey home.",
+  "The opening lines invoke the Muse and call Odysseus <em>polytropos</em> — 'the man of many turns' — a word meaning both much-travelled and much-turning, i.e. crafty and adaptable.",
+  "<em>Xenia</em>, guest-friendship, is the moral backbone of the whole poem. Athena arrives as a stranger and is welcomed correctly; the suitors, who abuse a host's hospitality, are the opposite."
+], it:[
+  "Il poema si apre <em>in medias res</em> — 'nel mezzo delle cose'. La guerra di Troia e gran parte delle peregrinazioni di Odisseo sono già finite; Omero comincia la storia vicino alla fine e recupera gli eventi precedenti più avanti, tramite flashback.",
+  "Gli studiosi chiamano i Libri 1–4 la <em>Telemachia</em>, perché seguono Telemaco e non Odisseo. La sua crescita da ragazzo passivo a giovane uomo rispecchia il viaggio di ritorno del padre.",
+  "I versi iniziali invocano la Musa e definiscono Odisseo <em>polytropos</em> — 'l'uomo dai molti volti/viaggi' — parola che significa insieme 'molto errante' e 'ingegnoso, versatile'.",
+  "La <em>xenìa</em>, l'ospitalità sacra, è la spina dorsale morale di tutto il poema. Atena arriva come straniera ed è accolta come si deve; i proci, che abusano dell'ospitalità, ne sono l'opposto."
+] },
+
+{ en:[
+  "It is pointedly noted that no public assembly has been held on Ithaca since Odysseus left twenty years earlier — a sign of how far civic order has decayed in his absence.",
+  "Penelope's trick is a mirror of Odysseus's own cunning (<em>mētis</em>): by weaving Laertes' shroud by day and unpicking it by night, she uses craft, as he does, to survive. Weaving is a recurring image of female intelligence in the poem.",
+  "Zeus sends two eagles as an omen, read by the seer Halitherses. Reading the flight of birds (<em>ornithomancy</em>) was a real and respected form of divination in the Greek world."
+], it:[
+  "Si sottolinea che a Itaca non si teneva un'assemblea pubblica da quando Odisseo era partito, vent'anni prima — segno di quanto l'ordine civile si sia disgregato in sua assenza.",
+  "L'inganno di Penelope rispecchia l'astuzia (<em>mētis</em>) di Odisseo: tessendo di giorno il sudario di Laerte e disfacendolo di notte, usa l'arte, come lui, per sopravvivere. La tessitura è un'immagine ricorrente dell'intelligenza femminile nel poema.",
+  "Zeus invia due aquile come presagio, interpretato dall'indovino Aliterse. Leggere il volo degli uccelli (<em>ornitomanzia</em>) era una forma di divinazione reale e rispettata nel mondo greco."
+] },
+
+{ en:[
+  "Nestor, king of Pylos, is the oldest of the surviving Greek heroes and a byword for long-winded wisdom; even in the <em>Iliad</em> he is the elder statesman of the army.",
+  "This book contains one of literature's most detailed descriptions of a Greek animal sacrifice — right down to gilding the horns of the heifer — making it a key source for how the ritual actually worked.",
+  "The murder of Agamemnon on his return home, and his son Orestes' revenge, are held up again and again as a parallel to Ithaca: a warning of the treacherous homecoming, and a model of the son who avenges his father."
+], it:[
+  "Nestore, re di Pilo, è il più anziano degli eroi greci sopravvissuti e proverbiale per la sua saggezza prolissa; già nell'<em>Iliade</em> è l'anziano statista dell'esercito.",
+  "Questo libro contiene una delle descrizioni più dettagliate della letteratura di un sacrificio animale greco — fino alla doratura delle corna della giovenca — ed è una fonte preziosa sul reale svolgimento del rito.",
+  "L'uccisione di Agamennone al ritorno a casa, e la vendetta del figlio Oreste, sono richiamate di continuo come parallelo di Itaca: monito del ritorno insidioso e modello del figlio che vendica il padre."
+] },
+
+{ en:[
+  "Helen and Menelaus are back together in Sparta, their marriage restored after the war her flight had caused. Helen quietly slips a drug, <em>nepenthe</em> (said to come from Egypt), into the wine to soothe everyone's grief.",
+  "Menelaus learns the news by ambushing Proteus, the 'Old Man of the Sea,' who prophesies truthfully only if you can hold him while he changes into a lion, a serpent, water and fire in turn.",
+  "Menelaus is told he will not die but be carried to the <em>Elysian Fields</em> — a paradise reserved for a favoured few — because, as Helen's husband, he is a son-in-law of Zeus. It is one of the earliest descriptions of a blessed afterlife."
+], it:[
+  "Elena e Menelao sono di nuovo insieme a Sparta, il matrimonio ricomposto dopo la guerra che la sua fuga aveva causato. Elena versa discretamente nel vino una droga, il <em>nepente</em> (che si dice venga dall'Egitto), per lenire il dolore di tutti.",
+  "Menelao ottiene notizie sorprendendo Proteo, il 'Vecchio del mare', che profetizza il vero solo se riesci a tenerlo mentre si trasforma via via in leone, serpente, acqua e fuoco.",
+  "A Menelao viene predetto che non morirà, ma sarà condotto ai <em>Campi Elisi</em> — un paradiso riservato a pochi eletti — perché, come sposo di Elena, è genero di Zeus. È una delle più antiche descrizioni di un aldilà beato."
+] },
+
+{ en:[
+  "Calypso's name echoes the Greek verb <em>kalyptō</em>, 'to conceal, to hide' — a fitting name for the nymph who keeps Odysseus hidden from the world for seven years.",
+  "Offered immortality and eternal youth if he stays, Odysseus still chooses his mortal wife and his rocky home. That choice — mortality and homecoming over endless ease — is at the heart of the poem.",
+  "Her island, Ogygia, is called the 'navel of the sea', utterly remote from gods and men. Hermes, the messenger god who comes to free him, wears the winged sandals that let him cross sky and sea.",
+  "Poseidon, still nursing a grudge, wrecks the raft. We do not yet learn why he hates Odysseus so much — that is saved for Book 9."
+], it:[
+  "Il nome di Calipso richiama il verbo greco <em>kalyptō</em>, 'nascondere, celare' — nome adatto alla ninfa che tiene Odisseo nascosto al mondo per sette anni.",
+  "Pur potendo avere l'immortalità e l'eterna giovinezza se resta, Odisseo sceglie comunque la sua sposa mortale e la sua isola rocciosa. Quella scelta — la mortalità e il ritorno contro un'eterna comodità — è il cuore del poema.",
+  "La sua isola, Ogigia, è detta 'ombelico del mare', remotissima da dèi e uomini. Ermes, il dio messaggero che viene a liberarlo, indossa i sandali alati che gli permettono di attraversare cielo e mare.",
+  "Poseidone, che ancora cova rancore, distrugge la zattera. Non sappiamo ancora perché lo odi tanto — la spiegazione è riservata al Libro 9."
+] },
+
+{ en:[
+  "The Phaeacians live on Scheria, a fairy-tale land of ease and abundance on the border between Odysseus's world of monsters and the ordinary human world he is returning to.",
+  "Nausicaa is of marriageable age, and her errand to wash the household linen is gently tied to thoughts of a wedding — which colours her meeting with the handsome stranger.",
+  "Odysseus faces a delicate etiquette problem: to touch a woman's knees in formal <em>supplication</em> would be too forward, so he chooses to plead with her from a respectful distance instead — a small masterclass in his tact."
+], it:[
+  "I Feaci vivono a Scheria, una terra fiabesca di agi e abbondanza, al confine tra il mondo di mostri di Odisseo e il mondo umano ordinario a cui sta tornando.",
+  "Nausicaa è in età da marito, e la sua incombenza di lavare il bucato di casa è delicatamente legata a pensieri di nozze — cosa che colora il suo incontro con il bel forestiero.",
+  "Odisseo affronta un delicato problema di etichetta: toccare le ginocchia di una donna in formale <em>supplica</em> sarebbe troppo ardito, così sceglie di implorarla a rispettosa distanza — una piccola lezione della sua diplomazia."
+] },
+
+{ en:[
+  "Queen Arete holds remarkable authority for a woman in Homer; Odysseus is advised to win her over first, because her favour secures his passage home.",
+  "The palace of Alcinous is pure wonder: walls of bronze, gold and silver watchdogs made by the smith-god Hephaestus, and an orchard where fruit ripens all year round.",
+  "Odysseus takes his place as a suppliant by sitting in the ashes of the hearth — the sacred centre of the house and a spot that placed a stranger under the protection of Zeus."
+], it:[
+  "La regina Arete gode di un'autorità notevole per una donna in Omero; a Odisseo si consiglia di conquistarla per prima, perché il suo favore gli assicura il ritorno.",
+  "Il palazzo di Alcinoo è pura meraviglia: pareti di bronzo, cani da guardia d'oro e d'argento fabbricati dal dio fabbro Efesto, e un frutteto dove i frutti maturano tutto l'anno.",
+  "Odisseo assume il ruolo di supplice sedendosi tra le ceneri del focolare — centro sacro della casa e luogo che poneva lo straniero sotto la protezione di Zeus."
+] },
+
+{ en:[
+  "Demodocus is a blind <em>aoidos</em> (singer). Because ancient tradition also held Homer to be blind, some readers have seen the poet slyly portraying himself in this honoured, sightless bard.",
+  "The book is a rare window into how oral epic was performed: the bard sings to the lyre (<em>phorminx</em>), improvising from a store of traditional stories at the audience's request.",
+  "One of his songs — the affair of Ares and Aphrodite, caught in a net by her husband Hephaestus — is a piece of divine comedy, and the lightest, most playful tale in the poem.",
+  "Heaping <em>guest-gifts</em> on a departing visitor was a duty of hospitality; the Phaeacians load Odysseus with treasure, which he will carry home to Ithaca."
+], it:[
+  "Demodoco è un cieco <em>aedo</em> (cantore). Poiché la tradizione antica voleva cieco anche Omero, alcuni lettori hanno visto il poeta ritrarre astutamente se stesso in questo venerato bardo senza vista.",
+  "Il libro è una rara finestra sull'esecuzione dell'epica orale: il bardo canta accompagnandosi con la lira (<em>phorminx</em>), improvvisando da un repertorio di storie tradizionali su richiesta del pubblico.",
+  "Uno dei suoi canti — la tresca di Ares e Afrodite, sorpresi in una rete dal marito Efesto — è un pezzo di commedia divina, e il racconto più lieve e giocoso del poema.",
+  "Ricolmare di <em>doni ospitali</em> il visitatore in partenza era un dovere dell'ospitalità; i Feaci caricano Odisseo di tesori, che egli porterà a Itaca."
+] },
+
+{ en:[
+  "Books 9–12, Odysseus's first-person account of his adventures at Alcinous's court, are known as the <em>Apologoi</em> ('tales'). They are the only part of the poem narrated by Odysseus himself — so we have only his word for these wonders.",
+  "The famous 'Nobody' trick turns on a pun: Odysseus says his name is <em>Outis</em> ('No one'), so when the blinded Cyclops shouts that 'No one' is killing him, his neighbours think nothing is wrong. The Greek also puns on <em>mētis</em>, 'cunning.'",
+  "The Cyclops is a monster precisely because he inverts <em>xenia</em>: instead of feeding his guests he eats them, and sneers that his 'guest-gift' will be to devour Odysseus last.",
+  "By boasting his real name as he escapes, Odysseus lets Polyphemus curse him by name to his father Poseidon — the act of pride that dooms him to years of wandering."
+], it:[
+  "I Libri 9–12, il racconto in prima persona che Odisseo fa delle sue avventure alla corte di Alcinoo, sono detti <em>Apologoi</em> ('racconti'). Sono l'unica parte del poema narrata da Odisseo stesso — di queste meraviglie abbiamo solo la sua parola.",
+  "Il celebre trucco di 'Nessuno' gioca su un bisticcio: Odisseo dice di chiamarsi <em>Outis</em> ('Nessuno'), così quando il Ciclope accecato grida che 'Nessuno' lo sta uccidendo, i vicini non si allarmano. In greco c'è anche l'assonanza con <em>mētis</em>, 'astuzia'.",
+  "Il Ciclope è un mostro proprio perché rovescia la <em>xenìa</em>: invece di nutrire gli ospiti li mangia, e sogghigna che il suo 'dono ospitale' sarà divorare Odisseo per ultimo.",
+  "Vantando il proprio vero nome mentre fugge, Odisseo permette a Polifemo di maledirlo per nome presso il padre Poseidone — l'atto di superbia che lo condanna ad anni di peregrinazioni."
+] },
+
+{ en:[
+  "Circe is no ordinary witch: she is a daughter of Helios, the Sun, which makes her a sister of Aeëtes (keeper of the Golden Fleece) and an aunt of the sorceress Medea. Her family is famous for magic.",
+  "The herb Hermes gives Odysseus to resist her spells is called <em>moly</em>; ancient and modern scholars alike have argued over which real plant, if any, it was meant to be.",
+  "The horror of Circe's magic is that the men turned into swine keep their human minds — fully aware of what they have become. It is a recurring nightmare in the poem: the loss of one's human self on the way home."
+], it:[
+  "Circe non è una maga qualunque: è figlia di Elios, il Sole, il che la rende sorella di Eeta (custode del Vello d'oro) e zia della maga Medea. La sua famiglia è celebre per la magia.",
+  "L'erba che Ermes dona a Odisseo per resistere agli incantesimi si chiama <em>moly</em>; studiosi antichi e moderni discutono da sempre a quale pianta reale, ammesso che ve ne sia una, corrisponda.",
+  "L'orrore della magia di Circe è che gli uomini trasformati in porci conservano la mente umana — pienamente consapevoli di ciò che sono diventati. È un incubo ricorrente del poema: la perdita di sé lungo la via del ritorno."
+] },
+
+{ en:[
+  "This descent to the land of the dead — the <em>Nekyia</em> — is one of the most influential scenes in Western literature, the model for Aeneas's journey in Virgil's <em>Aeneid</em> and, ultimately, for Dante's <em>Inferno</em>.",
+  "Homer's dead are pitiful, bloodless shades who have lost their wits; they can only speak and remember once they have drunk the blood of Odysseus's sacrifice.",
+  "Achilles delivers the poem's bleak verdict on death: he would rather be a landless serf toiling for a poor man, he says, than be king over all the dead. Homeric heroes find no comfort in the afterlife.",
+  "Parts of this book — a long catalogue of famous women, and a gallery of punished sinners like Tantalus and Sisyphus — are suspected by many scholars of being later additions to the original poem."
+], it:[
+  "Questa discesa nel regno dei morti — la <em>Nèkyia</em> — è una delle scene più influenti della letteratura occidentale, modello del viaggio di Enea nell'<em>Eneide</em> di Virgilio e, in ultima analisi, dell'<em>Inferno</em> di Dante.",
+  "I morti di Omero sono ombre pietose, esangui e prive di senno; possono parlare e ricordare solo dopo aver bevuto il sangue del sacrificio di Odisseo.",
+  "Achille pronuncia il cupo verdetto del poema sulla morte: preferirebbe, dice, essere bracciante senza terra al servizio di un povero piuttosto che re su tutti i morti. Gli eroi omerici non trovano conforto nell'aldilà.",
+  "Parti di questo libro — un lungo catalogo di donne famose e una galleria di dannati come Tantalo e Sisifo — sono ritenute da molti studiosi aggiunte posteriori al poema originario."
+] },
+
+{ en:[
+  "The Sirens' true lure is not beauty but <em>knowledge</em>: they promise to sing everything that happens on earth. Odysseus wants to hear it and survive, so he has himself tied to the mast — a famous emblem of the will resisting temptation.",
+  "Steering between the six-headed Scylla and the whirlpool Charybdis gave us the idiom 'between Scylla and Charybdis' — a choice between two dangers with no safe path between them.",
+  "On Circe's advice Odysseus makes a grim commander's calculation: better to lose six men for certain to Scylla than risk losing the whole ship to Charybdis. He does not warn the crew, to stop them panicking.",
+  "The crew's fatal sin is eating the cattle of the Sun — a sacrilege they commit out of starvation. It costs every last one of them his life, leaving Odysseus the sole survivor."
+], it:[
+  "La vera esca delle Sirene non è la bellezza ma la <em>conoscenza</em>: promettono di cantare tutto ciò che accade sulla terra. Odisseo vuole ascoltarle e sopravvivere, così si fa legare all'albero — celebre emblema della volontà che resiste alla tentazione.",
+  "Il passaggio tra Scilla dalle sei teste e il gorgo di Cariddi ci ha dato l'espressione 'tra Scilla e Cariddi' — la scelta tra due pericoli senza una via sicura in mezzo.",
+  "Su consiglio di Circe, Odisseo fa un freddo calcolo da comandante: meglio perdere con certezza sei uomini a Scilla che rischiare l'intera nave a Cariddi. Non avverte l'equipaggio, per non farlo cadere nel panico.",
+  "La colpa fatale della ciurma è mangiare le mandrie del Sole — un sacrilegio commesso per fame. Costa la vita a tutti fino all'ultimo, lasciando Odisseo unico superstite."
+] },
+
+{ en:[
+  "The poem now changes character: the fantastical sea-adventures are over, and the second half (Books 13–24) becomes a tense, realistic revenge drama set entirely on Ithaca.",
+  "The Phaeacians' ships are magical — they need no steersman and never wreck — which makes Poseidon's revenge all the crueller: he turns their homebound ship to stone in sight of harbour.",
+  "The reunion of Athena and Odysseus is one of the warmest scenes in the poem: the goddess laughs with delight at his lying tales, admiring a mortal whose cleverness matches her own."
+], it:[
+  "Il poema cambia ora natura: finite le fantastiche avventure per mare, la seconda metà (Libri 13–24) diventa un teso e realistico dramma di vendetta ambientato interamente a Itaca.",
+  "Le navi dei Feaci sono magiche — non hanno bisogno di timoniere e non naufragano mai — il che rende la vendetta di Poseidone ancora più crudele: trasforma in pietra la loro nave di ritorno in vista del porto.",
+  "L'incontro tra Atena e Odisseo è una delle scene più calorose del poema: la dea ride di gusto per le sue bugie, ammirando un mortale la cui scaltrezza eguaglia la propria."
+] },
+
+{ en:[
+  "Eumaeus the swineherd, though a slave, is treated by Homer as genuinely noble. The poet even breaks off to address him directly — 'then you answered him, Eumaeus' — an intimate 'you' the narrator uses for almost no one else.",
+  "His perfect hospitality to a ragged beggar, despite having almost nothing, is a deliberate contrast to the rich suitors who feast on another man's wealth and abuse strangers.",
+  "Odysseus spins Eumaeus a long, false life-story set in Crete. He tells several of these 'Cretan lies' in the second half — plausible, detailed fictions that show his instinct to test people before trusting them."
+], it:[
+  "Il porcaro Eumeo, benché schiavo, è trattato da Omero come davvero nobile. Il poeta arriva a rivolgersi direttamente a lui — 'e tu gli rispondesti, Eumeo' — un 'tu' intimo che il narratore riserva a quasi nessun altro.",
+  "La sua ospitalità perfetta verso un mendicante cencioso, pur non avendo quasi nulla, è un deliberato contrasto con i ricchi proci che banchettano sulle sostanze altrui e maltrattano gli stranieri.",
+  "Odisseo racconta a Eumeo una lunga e falsa storia della propria vita ambientata a Creta. Nella seconda metà ne narra diverse, di queste 'bugie cretesi' — finzioni verosimili e dettagliate che mostrano il suo istinto di saggiare le persone prima di fidarsi."
+] },
+
+{ en:[
+  "A fugitive seer named Theoclymenus attaches himself to Telemachus, bringing the gift of prophecy into the homecoming; his ominous visions will grow darker as the reckoning nears.",
+  "Eumaeus's own backstory is told here: born a prince on the island of Syrie, he was kidnapped as a child by Phoenician traders and sold into slavery — a glimpse of the very real slave-trade and Phoenician sea-traffic of the early Iron Age."
+], it:[
+  "Un indovino fuggiasco di nome Teoclimeno si unisce a Telemaco, portando il dono della profezia nel ritorno; le sue visioni sinistre si faranno più cupe man mano che si avvicina la resa dei conti.",
+  "Qui si racconta la storia di Eumeo: nato principe sull'isola di Siria, fu rapito da bambino da mercanti fenici e venduto schiavo — uno scorcio del ben reale commercio di schiavi e del traffico marittimo fenicio della prima età del ferro."
+] },
+
+{ en:[
+  "This is the first of the poem's great <em>recognition</em> scenes (in Greek, <em>anagnorisis</em>) — the moment a hidden identity is revealed. Aristotle, in his <em>Poetics</em>, singled out the Odyssey's recognitions as especially well made.",
+  "Over the four Telemachy books the boy has grown up; now father and son stand together as equals and allies, plotting as a pair. Their reunion is the emotional hinge on which the revenge plot turns.",
+  "Their first practical decision is quietly to remove the weapons and armour hanging in the great hall, so the suitors will be defenceless when the moment comes."
+], it:[
+  "È la prima delle grandi scene di <em>riconoscimento</em> del poema (in greco <em>anagnórisis</em>) — il momento in cui un'identità nascosta si rivela. Aristotele, nella <em>Poetica</em>, additò i riconoscimenti dell'Odissea come particolarmente ben congegnati.",
+  "Nel corso dei quattro libri della Telemachia il ragazzo è cresciuto; ora padre e figlio stanno insieme da pari e alleati, complottando in coppia. La loro riunione è il cardine emotivo su cui ruota la vendetta.",
+  "La loro prima decisione pratica è togliere di nascosto le armi e le armature appese nella grande sala, così che i proci restino indifesi al momento buono."
+] },
+
+{ en:[
+  "The dog Argos is the only one to recognise Odysseus at once, after twenty years. Having waited all that time, he wags his tail, and dies — a scene famous for its brief, piercing pathos. The neglected, flea-ridden hound also mirrors the decayed state of the household.",
+  "How one treats a beggar is, in Homer, a test of character: strangers and beggars are said to come 'under the protection of Zeus,' so the suitors' cruelty to the disguised Odysseus is also an offence against the gods."
+], it:[
+  "Il cane Argo è l'unico a riconoscere subito Odisseo, dopo vent'anni. Avendo atteso tutto quel tempo, scodinzola e muore — scena celebre per il suo pathos breve e lancinante. Il cane trascurato e coperto di zecche rispecchia anche lo stato di degrado della casa.",
+  "Il modo in cui si tratta un mendicante è, in Omero, una prova del carattere: si dice che stranieri e mendicanti vengano 'sotto la protezione di Zeus', perciò la crudeltà dei proci verso Odisseo travestito è anche un'offesa agli dèi."
+] },
+
+{ en:[
+  "'Irus' is a mocking nickname for the beggar Arnaeus: because he ran messages for the suitors, they named him after Iris, the messenger goddess. Odysseus, an older man, beats this younger bully with a single controlled blow.",
+  "Penelope, prompted by Athena, coaxes lavish gifts out of the suitors — a sly act of cunning that enriches the household even as she appears to encourage them. Her mind works much like her husband's."
+], it:[
+  "'Iro' è un soprannome canzonatorio del mendicante Arneo: poiché faceva da messaggero per i proci, lo chiamarono come Iride, la dea messaggera. Odisseo, uomo più anziano, atterra questo giovane prepotente con un solo colpo misurato.",
+  "Penelope, spinta da Atena, estorce doni sontuosi ai proci — un astuto stratagemma che arricchisce la casa mentre sembra assecondarli. La sua mente lavora molto come quella del marito."
+] },
+
+{ en:[
+  "The scar that gives the book its name comes from a boar hunt in Odysseus's youth on Mount Parnassus, at the home of his grandfather Autolycus — a renowned trickster who had chosen the baby's name.",
+  "This recognition by the nurse Eurycleia is the subject of one of the most famous essays in literary criticism: Erich Auerbach's 'Odysseus' Scar' (1946), which uses it to define the Homeric style — everything brought vividly to the surface, nothing left in shadow.",
+  "Penelope describes a dream of an eagle killing her geese, and speaks of the two gates through which dreams come — one of horn (true dreams) and one of ivory (false ones). That image of the 'gates of horn and ivory' has echoed through literature ever since."
+], it:[
+  "La cicatrice che dà il titolo al libro viene da una caccia al cinghiale nella giovinezza di Odisseo sul monte Parnaso, a casa del nonno Autolico — famoso imbroglione che aveva scelto il nome del neonato.",
+  "Questo riconoscimento da parte della nutrice Euriclea è oggetto di uno dei più celebri saggi di critica letteraria: 'La cicatrice di Odisseo' (1946) di Erich Auerbach, che lo usa per definire lo stile omerico — tutto portato vividamente in superficie, nulla lasciato in ombra.",
+  "Penelope racconta un sogno in cui un'aquila uccide le sue oche, e parla delle due porte da cui giungono i sogni — una di corno (i sogni veri) e una d'avorio (quelli falsi). Quell'immagine delle 'porte di corno e d'avorio' risuona nella letteratura da allora."
+] },
+
+{ en:[
+  "The tension is heightened by a crowd of omens: thunder from a clear sky, a servant's prayer, and the seer Theoclymenus's terrifying vision of the hall filled with ghosts and dripping with blood — which the suitors greet with laughter.",
+  "Odysseus, lying awake and burning to strike, has to master his own fury. Homer compares his growling heart to a dog snarling over her puppies — a vivid image of self-control barely holding."
+], it:[
+  "La tensione è accresciuta da una folla di presagi: un tuono da cielo sereno, la preghiera di una serva e la terrificante visione dell'indovino Teoclimeno, con la sala piena di fantasmi e grondante di sangue — che i proci accolgono con una risata.",
+  "Odisseo, insonne e smanioso di colpire, deve dominare la propria furia. Omero paragona il suo cuore ringhiante a una cagna che ringhia sui cuccioli — immagine vivida di un autocontrollo che a stento tiene."
+] },
+
+{ en:[
+  "The great bow was a guest-gift given to Odysseus long ago by a young man named Iphitus. Tellingly, he never took it to Troy — he kept it at home, so it belongs entirely to his life in Ithaca.",
+  "The exact challenge — shooting an arrow through a line of twelve axes — has puzzled readers since antiquity. The likeliest explanation is that the axe-heads were set up so their handle-sockets (or hanging rings) formed a row of holes to shoot through.",
+  "The motif is one of legitimate kingship: only the true king can string his own bow. The suitors' failure and Odysseus's easy success mark him, unmistakably, as the rightful master of the house."
+], it:[
+  "Il grande arco era un dono ospitale ricevuto tempo prima da Odisseo da un giovane di nome Ifito. Significativamente, non lo portò mai a Troia — lo tenne a casa, così appartiene interamente alla sua vita a Itaca.",
+  "La prova esatta — scoccare una freccia attraverso una fila di dodici scuri — intriga i lettori fin dall'antichità. La spiegazione più probabile è che le teste delle asce fossero disposte in modo che gli occhi dei manici (o anelli di sospensione) formassero una fila di fori da attraversare.",
+  "Il motivo è quello della regalità legittima: solo il vero re sa tendere il proprio arco. Il fallimento dei proci e il facile successo di Odisseo lo indicano, senza equivoci, come il legittimo signore della casa."
+] },
+
+{ en:[
+  "The slaying of the suitors has its own Greek name, the <em>mnesterophonia</em>. It is framed not as mere slaughter but as justice: the suitors are punished for abusing hospitality, wasting the household, and plotting Telemachus's murder — and the gods approve.",
+  "The killing does not end with the men. Twelve disloyal maidservants who had sided with the suitors are hanged — a stark, brutal passage that modern writers have returned to, most notably Margaret Atwood in <em>The Penelopiad</em>.",
+  "Throughout, the loyal and the disloyal are carefully sorted: the faithful herdsmen fight at Odysseus's side, while the treacherous are marked out for death. The poem insists that character is repaid in kind."
+], it:[
+  "L'uccisione dei proci ha un nome greco tutto suo, la <em>mnesterofonìa</em>. Non è presentata come mera strage ma come giustizia: i proci sono puniti per aver violato l'ospitalità, dilapidato la casa e tramato l'assassinio di Telemaco — e gli dèi approvano.",
+  "La strage non finisce con gli uomini. Dodici ancelle sleali che avevano parteggiato per i proci vengono impiccate — passaggio crudo e brutale su cui sono tornati scrittori moderni, in particolare Margaret Atwood in <em>Penelope</em>.",
+  "In tutto il libro i fedeli e gli sleali sono accuratamente distinti: i pastori fedeli combattono al fianco di Odisseo, mentre i traditori sono destinati alla morte. Il poema insiste: il carattere è ripagato per quel che è."
+] },
+
+{ en:[
+  "Penelope's caution is a match for her husband's: she refuses to trust her own hopes and tests the stranger, just as Odysseus tests everyone. Their shared craftiness is the real bond of their marriage — an ideal Homer calls <em>homophrosyne</em>, 'like-mindedness.'",
+  "Her test is the secret of the marriage bed: Odysseus built it with his own hands around a living olive tree, still rooted in the ground, so it cannot be moved. Only the two of them know this — it is their private token (<em>sēma</em>) of recognition, and a symbol of a marriage rooted and immovable.",
+  "Some ancient scholars at Alexandria (Aristophanes of Byzantium and Aristarchus) believed the original poem ended here, at line 23.296 — the reunion in bed — and regarded everything that follows as a later addition."
+], it:[
+  "La prudenza di Penelope è pari a quella del marito: rifiuta di fidarsi delle proprie speranze e mette alla prova lo straniero, proprio come Odisseo mette alla prova tutti. La loro comune scaltrezza è il vero legame del matrimonio — un ideale che Omero chiama <em>homophrosyne</em>, 'concordia di pensiero'.",
+  "La sua prova è il segreto del letto nuziale: Odisseo lo costruì con le proprie mani attorno a un ulivo vivo, ancora radicato nel terreno, così che non può essere spostato. Solo loro due lo sanno — è il loro segno privato (<em>sēma</em>) di riconoscimento, e simbolo di un matrimonio radicato e incrollabile.",
+  "Alcuni studiosi antichi di Alessandria (Aristofane di Bisanzio e Aristarco) ritenevano che il poema originale finisse qui, al verso 23.296 — la riunione nel talamo — e consideravano tutto ciò che segue un'aggiunta posteriore."
+] },
+
+{ en:[
+  "The book opens with a 'second <em>Nekyia</em>': the ghosts of the suitors are led down to the underworld, where they meet the shades of Achilles and Agamemnon. Its authenticity has been doubted since antiquity, and remains debated.",
+  "Even in the joy of reunion, Odysseus cannot stop testing: he approaches his grieving old father Laertes with yet another false story before finally revealing himself — his lifelong instinct for disguise and proof.",
+  "The blood-feud that the killings would normally trigger is cut short by a <em>deus ex machina</em>: Athena, with Zeus's backing, imposes peace and amnesty, restoring order to Ithaca and bringing the poem to its close."
+], it:[
+  "Il libro si apre con una 'seconda <em>Nèkyia</em>': le ombre dei proci sono condotte nell'oltretomba, dove incontrano quelle di Achille e Agamennone. La sua autenticità è messa in dubbio fin dall'antichità e resta discussa.",
+  "Persino nella gioia del ritorno, Odisseo non smette di mettere alla prova: si avvicina al vecchio padre Laerte, affranto, con l'ennesima storia falsa prima di rivelarsi finalmente — il suo istinto di sempre per il travestimento e la prova.",
+  "La faida di sangue che le uccisioni innescherebbero è troncata da un <em>deus ex machina</em>: Atena, con l'avallo di Zeus, impone pace e amnistia, ristabilendo l'ordine a Itaca e portando il poema alla conclusione."
+] }
+];
+
 /* ---------- Helpers ---------- */
 const root = document.documentElement;
 let lang = localStorage.getItem("ody-lang") || "en";
@@ -492,11 +776,21 @@ function roman(n) {
 }
 
 /* ---------- Rendering ---------- */
+function effectiveDark() {
+  return theme === "dark" || (!theme && matchMedia("(prefers-color-scheme: dark)").matches);
+}
 function applyTheme() {
   if (theme === "light" || theme === "dark") root.setAttribute("data-theme", theme);
   else root.removeAttribute("data-theme");
-  const dark = theme === "dark" || (!theme && matchMedia("(prefers-color-scheme: dark)").matches);
-  document.getElementById("themeIcon").textContent = dark ? "☀" : "☾";
+  const dark = effectiveDark();
+  const seg = document.getElementById("themeSeg");
+  seg.dataset.active = dark ? "1" : "0";
+  seg.querySelectorAll("button").forEach(b => b.classList.toggle("active", (b.dataset.theme === "dark") === dark));
+}
+function updateLangSeg() {
+  const seg = document.getElementById("langSeg");
+  seg.dataset.active = lang === "it" ? "1" : "0";
+  seg.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
 }
 
 function renderStatic() {
@@ -510,7 +804,7 @@ function renderStatic() {
   });
   document.getElementById("intro").innerHTML = s.intro.map(p => "<p>" + p + "</p>").join("");
   document.getElementById("creditsText").innerHTML = s.credits;
-  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+  updateLangSeg();
 }
 
 function renderChapters() {
@@ -540,6 +834,11 @@ function renderChapters() {
     }
     const galleryNote = imgs.length > 1 ? `<p class="gallery-note">${s.galleryNote}</p>` : "";
 
+    const facts = KNOW[i] ? (lang === "it" ? KNOW[i].it : KNOW[i].en) : [];
+    const knowHtml = facts.length
+      ? `<div class="know"><h4>${s.knowLabel}</h4><ul>${facts.map(f => `<li>${f}</li>`).join("")}</ul></div>`
+      : "";
+
     return `<details class="chapter" data-n="${n}"${open}>
       <summary>
         <span class="num">${s.bookWord} ${roman(n)}</span>
@@ -550,6 +849,7 @@ function renderChapters() {
         ${media}
         ${galleryNote}
         <p>${summary}</p>
+        ${knowHtml}
       </div>
     </details>`;
   }).join("");
@@ -609,18 +909,18 @@ document.getElementById("chapters").addEventListener("click", e => {
 });
 
 /* ---------- Events ---------- */
-document.querySelectorAll(".lang button").forEach(b =>
+document.querySelectorAll("#langSeg button").forEach(b =>
   b.addEventListener("click", () => {
+    if (b.dataset.lang === lang) return;
     lang = b.dataset.lang; localStorage.setItem("ody-lang", lang);
     renderStatic(); renderChapters(); refreshExpandLabel();
   }));
 
-document.getElementById("themeBtn").addEventListener("click", () => {
-  const dark = theme === "dark" || (!theme && matchMedia("(prefers-color-scheme: dark)").matches);
-  theme = dark ? "light" : "dark";
-  localStorage.setItem("ody-theme", theme);
-  applyTheme();
-});
+document.querySelectorAll("#themeSeg button").forEach(b =>
+  b.addEventListener("click", () => {
+    theme = b.dataset.theme; localStorage.setItem("ody-theme", theme);
+    applyTheme();
+  }));
 
 document.getElementById("expandBtn").addEventListener("click", () => {
   const open = !allOpen();
